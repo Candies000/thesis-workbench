@@ -15,7 +15,7 @@
   var LEGACY_KEY = 'nciae_thesis_v1';   // 单文件时代的存储键，载入时自动迁移
 
   function emptyState() {
-    return { info: {}, ck: {}, metrics: {}, notes: {}, meta: { created: new Date().toISOString() } };
+    return { info: {}, ck: {}, metrics: {}, notes: {}, project: {}, milestones: {}, activity: [], meta: { created: new Date().toISOString() } };
   }
 
   /* ---------- 存储适配 ---------- */
@@ -45,6 +45,9 @@
       s.ck = d.ck || {};
       s.metrics = d.metrics || {};
       s.notes = d.notes || {};
+      s.project = d.project || {};
+      s.milestones = d.milestones || {};
+      s.activity = Array.isArray(d.activity) ? d.activity : [];
       s.meta = d.meta || s.meta;
       return s;
     } catch (e) {
@@ -94,6 +97,17 @@
 
   function setInfo(k, v) { state.info[k] = v; save(); }
 
+  function project(k) { return state.project[k] || ''; }
+  function setProject(k, v) { state.project[k] = v; save(); }
+  function milestone(id) { return state.milestones[id] || 'todo'; }
+  function setMilestone(id, v) { state.milestones[id] = v; save(); }
+  function activity() { return state.activity || []; }
+  function addActivity(type, text) {
+    state.activity.unshift({ id: 'act-' + Date.now() + '-' + Math.random().toString(16).slice(2, 6), type: type, text: text, at: new Date().toISOString() });
+    state.activity = state.activity.slice(0, 30);
+    save();
+  }
+
   /* ---------- 整体操作 ---------- */
   function replace(next) {
     var s = emptyState();
@@ -101,6 +115,9 @@
     s.ck = next.ck || {};
     s.metrics = next.metrics || {};
     s.notes = next.notes || {};
+    s.project = next.project || {};
+    s.milestones = next.milestones || {};
+    s.activity = Array.isArray(next.activity) ? next.activity : [];
     s.meta = next.meta || s.meta;
     state = s;
     save();
@@ -128,6 +145,12 @@
     setNote: setNote,
     info: info,
     setInfo: setInfo,
+    project: project,
+    setProject: setProject,
+    milestone: milestone,
+    setMilestone: setMilestone,
+    activity: activity,
+    addActivity: addActivity,
     replace: replace,
     reset: reset,
     snapshot: snapshot

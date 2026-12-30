@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>毕业论文全流程工作台 · 北华航天工业学院 · 电子商务</title>
+<title>毕业论文全流程工作台 · 本科论文项目管理</title>
 
 <!--
   样式与脚本的加载顺序即依赖顺序，是本项目唯一的「清单」。
@@ -28,12 +28,12 @@
       <div class="logo">论</div>
       <div>
         <h1>毕业论文全流程工作台</h1>
-        <p>北华航天工业学院 · 经济管理学院 · 电子商务 · 2027届</p>
+        <p>本科论文项目管理工作台</p>
       </div>
     </div>
     <div class="sp"></div>
     <span class="pill" id="todayPill">—</span>
-    <button class="btn sm" onclick="TW.app.go('timeline')">时间轴</button>
+    <button class="btn sm top-project" onclick="TW.app.go('project')">项目管理</button>
     <button class="btn sm" onclick="TW.io.exportData()">导出进度</button>
     <button class="btn sm" onclick="TW.dom.byId('imp').click()">导入</button>
     <input type="file" id="imp" accept=".json" class="hide" onchange="TW.io.importData(this)">
@@ -85,6 +85,7 @@
 <script src="scripts/pages/components.js"></script>
 <script src="scripts/pages/stage.js"></script>
 <script src="scripts/pages/overview.js"></script>
+<script src="scripts/pages/project.js"></script>
 <script src="scripts/pages/timeline.js"></script>
 <script src="scripts/pages/checker.js"></script>
 <script src="scripts/pages/compliance.js"></script>

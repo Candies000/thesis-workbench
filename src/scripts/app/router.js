@@ -11,6 +11,7 @@
   /** 页面 id → 渲染函数 */
   function renderer(id) {
     if (id === 'overview') return TW.pages.overview;
+    if (id === 'project') return TW.pages.project;
     if (id === 'timeline') return TW.pages.timeline;
     if (id === 'checker') return TW.pages.checker;
     if (id === 'compliance') return TW.pages.compliance;

@@ -8,13 +8,13 @@
   border: 1px solid var(--line);
   border-radius: var(--r);
   box-shadow: var(--sh);
-  padding: 18px 20px;
-  margin-bottom: 16px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
 }
 
 .card > h2 {
   margin: 0 0 4px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 680;
   display: flex;
   align-items: center;
@@ -24,7 +24,7 @@
 
 .card > h3 {
   margin: 0 0 10px;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 650;
   display: flex;
   align-items: center;
@@ -46,22 +46,44 @@
   color: var(--tx);
   font-weight: 600;
 }
-.health-list { display: grid; gap: 7px; }
-.health-item {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 34px;
-  padding: 6px 10px;
-  border-radius: 7px;
-  background: #fafbfc;
+.research-checks {
+  margin-top: 12px;
+  padding: 10px 12px;
   border: 1px solid var(--line);
-  color: var(--tx2);
+  border-radius: 8px;
+  background: #fafbfc;
 }
-.health-item > span:first-child { width: 18px; text-align: center; font-weight: 700; }
-.health-item.ok > span:first-child { color: var(--ok); }
-.health-item.warn > span:first-child { color: var(--warn); }
-.health-item .btn { margin-left: auto; }
+.research-check { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; color: var(--tx2); font-size: 12.5px; }
+.research-check b { width: 18px; text-align: center; }
+.research-check.ok b { color: var(--ok); }
+.research-check.bad b { color: var(--bad); }
+
+/* ---------- 项目管理中心 ---------- */
+.pm-health { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--pri-line); border-radius:8px; background:var(--pri-bg); }
+.pm-health b, .pm-health small { display:block; }
+.pm-health small { margin-top:4px; color:var(--tx3); font-size:12px; }
+.pm-health strong { font-size:24px; color:var(--pri); }
+.pm-milestones { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+.pm-milestone { padding:12px; border:1px solid var(--line); border-radius:8px; background:#fafbfc; border-left:4px solid var(--line); }
+.pm-milestone.doing { border-left-color:var(--warn); background:var(--warn-bg); }
+.pm-milestone.done { border-left-color:var(--ok); background:var(--ok-bg); }
+.pm-ms-head { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+.pm-ms-head b, .pm-ms-head small { display:block; }
+.pm-ms-head small { margin-top:5px; color:var(--tx3); line-height:1.5; }
+.pm-ms-head select { width:auto; min-width:74px; padding:4px; }
+.pm-task-list { display:grid; gap:8px; }
+.pm-task { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 10px; border:1px solid var(--line); border-radius:7px; }
+.pm-task b, .pm-task small { display:block; }
+.pm-task small { color:var(--tx3); margin-top:3px; }
+.pm-risks { display:grid; gap:8px; margin-bottom:12px; }
+.pm-risks div { padding:8px 10px; border-radius:7px; font-size:12px; line-height:1.6; }
+.pm-risks .bad { background:var(--bad-bg); color:var(--bad); }
+.pm-risks .warn { background:var(--warn-bg); color:var(--warn); }
+.pm-activity { display:grid; gap:8px; }
+.pm-activity div { padding:7px 0; border-bottom:1px solid var(--line2); color:var(--tx2); font-size:12.5px; }
+.pm-activity span { display:inline-block; width:70px; color:var(--tx3); font-size:11px; }
+@media (max-width: 900px) { .pm-milestones { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width: 600px) { .pm-milestones { grid-template-columns:1fr; } .pm-ms-head { flex-direction:column; } }
 
 /* ---------- 批量导入文献 ---------- */
 .ref-import-layout {

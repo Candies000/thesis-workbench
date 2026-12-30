@@ -6,7 +6,7 @@
 
 :root {
   /* 表面 */
-  --bg: #f6f7f9;
+  --bg: #f4f6f9;
   --panel: #ffffff;
   --line: #e3e6ec;
   --line2: #eef0f4;
@@ -17,9 +17,9 @@
   --tx3: #8a93a6;
 
   /* 主色 */
-  --pri: #1f5fbf;
-  --pri-bg: #eaf1fc;
-  --pri-line: #c5d9f6;
+  --pri: #245fba;
+  --pri-bg: #eaf2fd;
+  --pri-line: #c8dbf5;
 
   /* 语义色 */
   --ok: #1c7a4d;
@@ -32,7 +32,7 @@
   --acc-bg: #f1edfb;
 
   /* 形状与投影 */
-  --r: 10px;
+  --r: 9px;
   --sh: 0 1px 3px rgba(20, 30, 50, .06), 0 1px 2px rgba(20, 30, 50, .04);
 
   /* 字体栈 */

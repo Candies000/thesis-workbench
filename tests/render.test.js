@@ -34,7 +34,8 @@ test('全部页面可渲染且不抛错', () => {
 test('导航包含全部页面并高亮当前页', () => {
   const app = fresh();
   const ids = app.TW.app.pages.map((p) => p.id);
-  assert.equal(ids.length, 17);
+  assert.equal(ids.length, 18);
+  assert.ok(ids.includes('project'), '导航缺少项目管理');
 
   app.TW.app.go('polish');
   const nav = app.el('nav').innerHTML;
