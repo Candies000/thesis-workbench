@@ -1,0 +1,47 @@
+/* ==========================================================================
+   设计令牌（Design Tokens）
+   所有颜色、圆角、阴影集中在此，其余样式文件只允许引用变量，不允许硬编码色值。
+   如需换肤，只改这一个文件。
+   ========================================================================== */
+
+:root {
+  /* 表面 */
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --line: #e3e6ec;
+  --line2: #eef0f4;
+
+  /* 文字 */
+  --tx: #1d2433;
+  --tx2: #4a5468;
+  --tx3: #8a93a6;
+
+  /* 主色 */
+  --pri: #1f5fbf;
+  --pri-bg: #eaf1fc;
+  --pri-line: #c5d9f6;
+
+  /* 语义色 */
+  --ok: #1c7a4d;
+  --ok-bg: #e8f6ee;
+  --warn: #b25e09;
+  --warn-bg: #fdf3e3;
+  --bad: #c0392b;
+  --bad-bg: #fdeceb;
+  --acc: #6b4fbb;
+  --acc-bg: #f1edfb;
+
+  /* 形状与投影 */
+  --r: 10px;
+  --sh: 0 1px 3px rgba(20, 30, 50, .06), 0 1px 2px rgba(20, 30, 50, .04);
+
+  /* 字体栈 */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Microsoft YaHei", sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+
+  /* 布局尺寸 */
+  --wrap-max: 1360px;
+  --side-w: 232px;
+  --top-h: 52px;
+}

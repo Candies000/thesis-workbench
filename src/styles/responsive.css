@@ -1,0 +1,91 @@
+/* ==========================================================================
+   页面层：文本自查工具专属样式 + 响应式
+   ========================================================================== */
+
+/* ---------- 自查工具 ---------- */
+.chk textarea {
+  width: 100%;
+  min-height: 200px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 13px;
+  line-height: 1.8;
+  font-size: 13.5px;
+  resize: vertical;
+}
+
+.chk .row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.chk .row label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+
+.chk .row input[type=number] {
+  width: 90px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.stat {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--tx2);
+  padding: 9px 12px;
+  background: #f7f9fc;
+  border-radius: 7px;
+  margin-bottom: 10px;
+}
+
+.stat b { color: var(--tx); }
+
+.res { margin-top: 12px; }
+
+.res .r {
+  display: flex;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  margin-bottom: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+  align-items: flex-start;
+}
+
+.res .r .bd { flex: 1; min-width: 0; }
+.res .r b { font-size: 13px; }
+
+.res .r .ex {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--tx2);
+  background: #f7f9fc;
+  border-radius: 5px;
+  padding: 6px 9px;
+  word-break: break-all;
+  font-family: var(--mono);
+}
+
+.res .r.bad  { border-color: #f3c9c5; background: #fffaf9; }
+.res .r.warn { border-color: #f0dcb8; background: #fffdf8; }
+.res .r.ok   { border-color: #bfe4cf; background: #f9fdfb; }
+
+/* ---------- 窄屏：侧栏转为顶部横向导航 ---------- */
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: 1fr; }
+  .side { position: static; }
+
+  .side .navlist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .top-in { gap: 10px; }
+  .brand p { display: none; }
+}

@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毕业论文全流程工作台 · 北华航天工业学院 · 电子商务</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --line:#e3e6ec; --line2:#eef0f4;
+  --tx:#1d2433; --tx2:#4a5468; --tx3:#8a93a6;
+  --pri:#1f5fbf; --pri-bg:#eaf1fc; --pri-line:#c5d9f6;
+  --ok:#1c7a4d; --ok-bg:#e8f6ee; --warn:#b25e09; --warn-bg:#fdf3e3;
+  --bad:#c0392b; --bad-bg:#fdeceb; --acc:#6b4fbb; --acc-bg:#f1edfb;
+  --r:10px; --sh:0 1px 3px rgba(20,30,50,.06),0 1px 2px rgba(20,30,50,.04);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);
+  font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--pri);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:#eef1f6;padding:1px 5px;border-radius:4px;font-size:12.5px;
+  font-family:Consolas,"Courier New",monospace}
+
+/* 顶栏 */
+.top{position:sticky;top:0;z-index:50;background:var(--panel);
+  border-bottom:1px solid var(--line);box-shadow:var(--sh)}
+.top-in{max-width:1360px;margin:0 auto;padding:10px 20px;display:flex;
+  align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:30px;height:30px;border-radius:8px;background:var(--pri);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px;flex:none}
+.brand h1{margin:0;font-size:15.5px;font-weight:650;letter-spacing:.2px}
+.brand p{margin:0;font-size:11.5px;color:var(--tx3)}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
+  border-radius:999px;background:var(--pri-bg);color:var(--pri);
+  border:1px solid var(--pri-line);font-size:12px;font-weight:600;white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--panel);padding:6px 12px;
+  border-radius:7px;cursor:pointer;font-size:12.5px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--pri);color:var(--pri);background:var(--pri-bg)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{filter:brightness(1.08);color:#fff}
+.btn.sm{padding:3px 9px;font-size:12px}
+
+/* 布局 */
+.wrap{max-width:1360px;margin:0 auto;padding:18px 20px 60px;
+  display:grid;grid-template-columns:232px 1fr;gap:20px;align-items:start}
+.side{position:sticky;top:66px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--sh);padding:10px;overflow:hidden}
+.side .grp{font-size:11px;color:var(--tx3);font-weight:700;letter-spacing:.6px;
+  padding:8px 8px 5px}
+.nav{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;
+  cursor:pointer;font-size:13.5px;color:var(--tx2);transition:.12s;user-select:none}
+.nav:hover{background:var(--line2);color:var(--tx)}
+.nav.on{background:var(--pri-bg);color:var(--pri);font-weight:650}
+.nav .ico{width:19px;text-align:center;font-size:14px;flex:none}
+.nav .pct{margin-left:auto;font-size:11px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.nav.on .pct{color:var(--pri)}
+.side .mini{padding:9px 9px 4px;border-top:1px solid var(--line2);margin-top:8px}
+.side .mini .lab{font-size:11.5px;color:var(--tx3);margin-bottom:5px}
+.bar{height:7px;border-radius:99px;background:var(--line2);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:.3s}
+.bar.ok>i{background:var(--ok)}
+
+/* 卡片 */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--sh);padding:18px 20px;margin-bottom:16px}
+.card>h2{margin:0 0 4px;font-size:17px;font-weight:680;display:flex;
+  align-items:center;gap:9px;flex-wrap:wrap}
+.card>h3{margin:0 0 10px;font-size:14.5px;font-weight:650;display:flex;
+  align-items:center;gap:8px}
+.sub{color:var(--tx3);font-size:12.5px;margin:0 0 14px}
+.tag{display:inline-block;padding:1px 8px;border-radius:5px;font-size:11.5px;
+  font-weight:600;border:1px solid transparent;white-space:nowrap}
+.tag.pri{background:var(--pri-bg);color:var(--pri);border-color:var(--pri-line)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.acc{background:var(--acc-bg);color:var(--acc)}
+.tag.gray{background:#f0f2f6;color:var(--tx2);border-color:var(--line)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+
+/* 依据引用 */
+.src{background:#fafbfc;border:1px solid var(--line);border-left:3px solid var(--pri);
+  border-radius:0 7px 7px 0;padding:10px 13px;margin:9px 0;font-size:13px;color:var(--tx2)}
+.src b{color:var(--tx)}
+.src .from{display:block;margin-top:6px;font-size:11.5px;color:var(--tx3)}
+.src.warn{border-left-color:var(--warn)}
+.src.bad{border-left-color:var(--bad)}
+
+/* 清单 */
+ul.ck{list-style:none;margin:0;padding:0}
+ul.ck li{display:flex;gap:10px;padding:8px 10px;border-radius:7px;
+  border:1px solid transparent;transition:.12s;align-items:flex-start}
+ul.ck li:hover{background:var(--line2)}
+ul.ck li.done{background:#fafcfb}
+ul.ck input[type=checkbox]{margin-top:3px;width:15px;height:15px;flex:none;
+  accent-color:var(--pri);cursor:pointer}
+ul.ck .t{flex:1;font-size:13.5px}
+ul.ck li.done .t{color:var(--tx3);text-decoration:line-through}
+ul.ck .t small{display:block;color:var(--tx3);font-size:11.5px;
+  text-decoration:none;margin-top:2px;line-height:1.5}
+ul.ck li.done .t small{text-decoration:none}
+.ckhead{display:flex;align-items:center;gap:8px;margin:16px 0 6px;
+  padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.ckhead:first-child{margin-top:0}
+.ckhead h4{margin:0;font-size:13.5px;font-weight:650}
+.ckhead .n{margin-left:auto;font-size:11.5px;color:var(--tx3);
+  font-variant-numeric:tabular-nums}
+
+/* 表单 */
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:12px;color:var(--tx2);margin-bottom:4px;font-weight:600}
+.fld input,.fld textarea,.fld select{width:100%;border:1px solid var(--line);
+  border-radius:7px;padding:7px 10px;background:#fff;outline:none;transition:.12s}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--pri);
+  box-shadow:0 0 0 3px rgba(31,95,191,.1)}
+.fld textarea{resize:vertical;min-height:78px;line-height:1.7}
+.hint{font-size:11.5px;color:var(--tx3);margin-top:4px}
+.hint.bad{color:var(--bad);font-weight:600}
+.hint.ok{color:var(--ok);font-weight:600}
+
+/* 指标 */
+.metric{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:11px 13px}
+.metric .k{font-size:11.5px;color:var(--tx3);margin-bottom:5px}
+.metric .v{display:flex;align-items:baseline;gap:6px}
+.metric input{border:1px solid var(--line);border-radius:6px;padding:4px 8px;
+  width:82px;font-weight:650;font-variant-numeric:tabular-nums}
+.metric .u{font-size:12px;color:var(--tx3)}
+.metric .st{margin-top:6px;font-size:11.5px}
+.metric .st.ok{color:var(--ok)} .metric .st.bad{color:var(--bad)}
+
+/* 表格 */
+table.tb{width:100%;border-collapse:collapse;font-size:13px}
+table.tb th,table.tb td{border:1px solid var(--line);padding:8px 10px;
+  text-align:left;vertical-align:top}
+table.tb th{background:#f7f9fc;font-weight:650;font-size:12.5px;color:var(--tx2);
+  white-space:nowrap}
+table.tb tr:nth-child(even) td{background:#fcfcfd}
+table.tb td.c{text-align:center;white-space:nowrap}
+.tw{overflow-x:auto}
+
+/* 提示词 */
+.prompt{background:#fbfcfe;border:1px solid var(--pri-line);border-radius:8px;
+  padding:12px 14px;margin:10px 0}
+.prompt .ph{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.prompt .ph b{font-size:13px}
+.prompt .ph .btn{margin-left:auto}
+.prompt pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:12.5px;
+  line-height:1.75;color:var(--tx2);font-family:inherit;background:#fff;
+  border:1px solid var(--line2);border-radius:6px;padding:10px 12px;
+  max-height:290px;overflow:auto}
+
+/* 时间轴 */
+.tl{position:relative;padding-left:24px;margin:6px 0}
+.tl:before{content:"";position:absolute;left:7px;top:5px;bottom:5px;width:2px;
+  background:var(--line)}
+.tl .it{position:relative;padding:0 0 15px}
+.tl .it:before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;
+  border-radius:50%;background:#fff;border:2.5px solid var(--pri)}
+.tl .it.past:before{background:var(--tx3);border-color:var(--tx3)}
+.tl .it.now:before{background:var(--bad);border-color:var(--bad);
+  box-shadow:0 0 0 4px rgba(192,57,43,.16)}
+.tl .it b{font-size:13.5px}
+.tl .it p{margin:2px 0 0;font-size:12.5px;color:var(--tx2)}
+.tl .it .d{font-size:11.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+
+/* 检查器 */
+.chk textarea{width:100%;min-height:200px;border:1px solid var(--line);
+  border-radius:8px;padding:11px 13px;line-height:1.8;font-size:13.5px;resize:vertical}
+.chk .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.res{margin-top:12px}
+.res .r{display:flex;gap:10px;padding:9px 11px;border-radius:7px;margin-bottom:7px;
+  border:1px solid var(--line);background:#fff;align-items:flex-start}
+.res .r .bd{flex:1;min-width:0}
+.res .r b{font-size:13px}
+.res .r .ex{margin-top:5px;font-size:12px;color:var(--tx2);background:#f7f9fc;
+  border-radius:5px;padding:6px 9px;word-break:break-all;
+  font-family:Consolas,"Courier New",monospace}
+.res .r.bad{border-color:#f3c9c5;background:#fffaf9}
+.res .r.warn{border-color:#f0dcb8;background:#fffdf8}
+.res .r.ok{border-color:#bfe4cf;background:#f9fdfb}
+.stat{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2);
+  padding:9px 12px;background:#f7f9fc;border-radius:7px;margin-bottom:10px}
+.stat b{color:var(--tx);font-variant-numeric:tabular-nums}
+
+/* 模板卡 */
+.tpl{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;
+  border:1px solid var(--line);border-radius:8px;background:#fafbfc;
+  text-decoration:none;color:inherit;transition:.12s}
+.tpl:hover{border-color:var(--pri);background:var(--pri-bg);text-decoration:none}
+.tpl .ic{width:32px;height:32px;border-radius:7px;background:#2b579a;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+  font-weight:700;flex:none}
+.tpl b{font-size:13.5px;display:block}
+.tpl span{font-size:11.5px;color:var(--tx3);display:block;margin-top:2px;line-height:1.5}
+
+/* 杂项 */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+.kv dt{color:var(--tx3);white-space:nowrap}
+.kv dd{margin:0}
+.hide{display:none!important}
+.note{font-size:12.5px;color:var(--tx2);background:#f7f9fc;border:1px solid var(--line);
+  border-radius:7px;padding:10px 13px;margin:10px 0}
+.note b{color:var(--tx)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;
+  flex-wrap:wrap}
+.tabs button{border:none;background:none;padding:8px 13px;cursor:pointer;
+  font-size:13.5px;color:var(--tx2);border-bottom:2px solid transparent;
+  margin-bottom:-1px;border-radius:6px 6px 0 0}
+.tabs button:hover{color:var(--tx);background:var(--line2)}
+.tabs button.on{color:var(--pri);border-bottom-color:var(--pri);font-weight:650}
+.toast{position:fixed;bottom:22px;right:22px;background:#1d2433;color:#fff;
+  padding:9px 15px;border-radius:8px;font-size:13px;z-index:99;opacity:0;
+  transform:translateY(8px);transition:.22s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  .side{position:static}
+  .side .navlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo">论</div>
+      <div>
+        <h1>毕业论文全流程工作台</h1>
+        <p>北华航天工业学院 · 经济管理学院 · 电子商务 · 2027届</p>
+      </div>
+    </div>
+    <div class="sp"></div>
+    <span class="pill" id="todayPill">—</span>
+    <button class="btn sm" onclick="go('timeline')">时间轴</button>
+    <button class="btn sm" onclick="exportData()">导出进度</button>
+    <button class="btn sm" onclick="document.getElementById('imp').click()">导入</button>
+    <input type="file" id="imp" accept=".json" class="hide" onchange="importData(this)">
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="navlist" id="nav"></div>
+    <div class="mini">
+      <div class="lab">总进度 <b id="totPct">0%</b></div>
+      <div class="bar" id="totBar"><i style="width:0"></i></div>
+      <div class="hint" id="totHint" style="margin-top:7px">共 0 项待办</div>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 数据层 ============ */
+const LS='nciae_thesis_v1';
+let S=load();
+function load(){
+  try{const r=localStorage.getItem(LS);if(r)return JSON.parse(r);}catch(e){}
+  return {info:{},ck:{},metrics:{},notes:{},meta:{created:new Date().toISOString()}};
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function ck(id){return !!S.ck[id];}
+function setCk(id,v){S.ck[id]=v;save();refreshProgress();}
+function M(id){return S.metrics[id]||'';}
+function setM(id,v){S.metrics[id]=v;save();}
+function N(id){return S.notes[id]||'';}
+function setN(id,v){S.notes[id]=v;save();}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;
+  e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1700);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function cp(id){const t=document.getElementById(id).innerText;
+  navigator.clipboard.writeText(t).then(()=>toast('已复制到剪贴板'),
+  ()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);
+    a.select();document.execCommand('copy');a.remove();toast('已复制');});}
+
+/* ============ 规则库（均来自官网原文） ============ */
+const SRC={
+  n27:'《关于做好2027届本科毕业设计（论文）工作的通知》华航教字〔2026〕62号 · 2026-11-16',
+  spec:'《本科生毕业设计报告（论文）撰写规范》华航教字〔2022〕27号 · 2022-05-15修订',
+  q25:'《本科专业主要教学环节质量标准（修订）》2025 · 第七部分 毕业设计（论文）质量标准',
+  n26:'《关于2026届毕业设计（论文）查重检测和论文外审工作的通知》· 2026届（参考口径）'
+};
+
+/* ============ 六个环节定义 ============ */
+const STAGES=[
+{ id:'proposal', ico:'①', name:'开题报告', short:'开题', tpl:'02_开题报告模板.docx',
+  tplName:'开题报告模板', tplDesc:'含选题合规自查、背景意义、研究现状、研究内容与方法、可行性、进度安排、参考文献、教师审核栏',
+  lead:'研究问题 + 研究手段与途径，参考文献近5年15篇以上，外文占一定比例；经指导教师审核通过方可参加开题答辩。',
+  groups:[
+    {t:'第一步：确认选题与任务书（学校要求 2026-12-15 前完成）',items:[
+      ['登录维普毕业论文（设计）管理系统确认选题、指导教师、任务书状态',''],
+      ['核对任务书：指导教师填写、专业教研室主任审查批准后生效；任务书应有明确的技术要求、量化要求和时间进度要求',''],
+      ['确认校内/校外导师信息、论文起止时间、选题类型（理论研究/应用研究/应用设计/调研报告）',''],
+    ]},
+    {t:'第二步：题目合规自查（不通过必须改）',items:[
+      ['题目不超过 25 个字',  '硬性规定，2022 规范（一）'],
+      ['题目不得设置副标题',  '“××——以××为例”这类写法不合规，需改成无标点单标题'],
+      ['题目不得使用标点符号，可分行书写，用词规范',''],
+      ['题目不可过大、过泛、过空；不能与他人雷同；与往届题目重复率不超过 30%',''],
+      ['经管类选题注重分析解决当前经济改革和社会现实生活中的热点、难点、焦点问题','2027届通知二.2(1)'],
+    ]},
+    {t:'第三步：撰写开题报告正文',items:[
+      ['写清“要研究或解决的问题”',  '2027届通知二.3(1) 明确要求'],
+      ['写清“拟采用的研究手段与途径”',  '同上'],
+      ['研究背景与意义（理论意义 + 实践意义，避免空泛）',''],
+      ['国内外研究现状 + 研究述评/缺口（不是罗列）',''],
+      ['研究目标与拟解决的主要问题（2～4 个，与后续章节对应）',''],
+      ['研究内容与论文框架、技术路线图',''],
+      ['研究方法与数据来源（模型、变量、问卷/爬虫/数据库、清洗方案）',''],
+      ['可行性分析（数据、方法、时间精力三方面）',''],
+      ['进度安排表（按周次倒排）',''],
+    ]},
+    {t:'第四步：参考文献达标',items:[
+      ['参考文献以论文为主，时间为近 5 年，15 篇以上',  '2027届通知二.3(1)'],
+      ['其中外文文献占一定比例',  '学校通知未给具体比例，建议 3 篇以上'],
+      ['文献综述环节另要求：国内外相关文献不少于 10 篇',  '2025 质量标准（四）1'],
+      ['均为本人真正阅读过的文献；网上文献须注明准确网址且不计入规定篇数',''],
+      ['著录执行 GB/T 7714—2015 顺序编码制',''],
+    ]},
+    {t:'第五步：审核与开题答辩',items:[
+      ['开题报告经指导教师审核通过',  '审核通过后方可参加开题答辩'],
+      ['参加学院答辩委员会组织的开题答辩',''],
+      ['开题答辩通过后，将前期工作材料打印装订成册，交指导教师保存',''],
+      ['确认是否仍需单独提交文献综述与外文翻译（2022 管理办法与 2025 质量标准仍列有，2027 届通知正文只写开题报告）','必须向导师确认'],
+    ]},
+  ],
+  srcs:[
+    ['开题报告内容包括要研究或解决的问题及拟采用的研究手段与途径；参考文献要求以论文为主，时间为近5年，15篇以上，其中外文文献占一定比例。',SRC.n27],
+    ['学生的开题报告经指导教师审核通过后，方可参加开题答辩。对于不能1次通过开题答辩的学生，指导教师应加强指导与审查，学院可组织第2次开题答辩。对于第2次开题答辩仍未通过的学生，取消其终期答辩资格，毕业设计（论文）成绩计不合格。',SRC.n27,'bad'],
+    ['毕业设计（论文）题目不得超过25个字，不得设置副标题，不得使用标点符号，可以分行书写，用词必须规范。',SRC.spec,'warn'],
+    ['开题答辩工作应于第四学年第二学期第5周前完成。',SRC.q25],
+  ],
+  metrics:[
+    ['title_len','题目字数',25,'字','≤ 25 字且无副标题、无标点'],
+    ['ref_total','开题参考文献总数',15,'篇','近5年、≥15篇'],
+    ['ref_en','其中外文文献',3,'篇','通知只说“占一定比例”'],
+    ['ref_journal','其中期刊文献',5,'篇','人文社科类不少于5篇'],
+  ],
+  prompts:[
+    ['选题合规自检（把题目发给我或 AI 检查）',
+`请检查以下毕业论文题目是否符合北华航天工业学院 2022 年《本科生毕业设计报告（论文）撰写规范》：
+1. 不超过 25 个字；
+2. 不得设置副标题（不能出现“——以××为例”“：”“（）”等结构）；
+3. 不得使用任何标点符号；
+4. 不可过大、过泛、过空，要准确反映研究内容；
+5. 符合经管类“分析解决当前经济改革和社会现实生活中的热点、难点、焦点问题”的导向。
+题目：{在此填写}
+请逐条判定，并给出不超过 25 字、无标点的合规改写建议 3 个。`],
+    ['开题报告“研究问题”打磨',
+`我在写电子商务专业本科毕业论文的开题报告，方向是 AI+电商。
+我的初步题目/想法：{在此填写}
+请帮我把它拆成 2～4 个具体、可检验的研究问题，并说明：
+1. 每个问题对应的研究内容；
+2. 拟采用的研究手段与途径（数据来源、模型、变量）；
+3. 需要哪些数据、是否可获取；
+4. 与现有文献相比的切入点。
+要求：不要替我写正文，只给思路与结构；不要编造文献。`],
+    ['研究现状述评（避免罗列）',
+`我在写开题报告的“国内外研究现状与述评”。已读文献如下：
+{粘贴文献题录，含作者、年份、期刊}
+请帮我：
+1. 按主题/方法把它们分成 3～4 组，说明每组的核心观点与差异；
+2. 指出各组之间的分歧与研究缺口；
+3. 给出述评段落的写作逻辑框架（每段写什么、段与段如何衔接）。
+要求：不要生成具体引文编号，不要编造文献内容，我需要自己核对原文后再写。`],
+  ]},
+
+{ id:'review', ico:'②', name:'文献综述', short:'综述', tpl:'03_文献综述模板.docx',
+  tplName:'文献综述模板', tplDesc:'含检索策略记录表、国外/国内研究现状分组、文献述评与研究缺口、参考文献',
+  lead:'查阅与课题研究相关联的国内外研究文献不少于 10 篇；经指导教师审核通过方可申请开题。属归档材料之一。',
+  groups:[
+    {t:'检索与筛选',items:[
+      ['明确检索策略：数据库、检索式、关键词、时间跨度、筛选标准',''],
+      ['填写文献检索与筛选情况表（命中篇数 / 纳入篇数）','体现“真正阅读过”'],
+      ['国内外相关文献不少于 10 篇',  '2025 质量标准（四）1'],
+      ['近 5 年文献优先；保留外文文献',''],
+    ]},
+    {t:'分类归纳（不要逐篇罗列）',items:[
+      ['按主题/流派/方法分成 3～4 组',''],
+      ['每组内比较不同学者的观点、方法与结论差异',''],
+      ['关键论断标注右上角 [序号]',''],
+      ['区分“观点陈述”与“本人评价”，述评部分是价值所在',''],
+    ]},
+    {t:'述评与研究缺口',items:[
+      ['写清已有研究的贡献',''],
+      ['写清研究不足与缺口（理论、方法、数据、情境）',''],
+      ['由缺口自然引出本文的研究问题与定位',''],
+    ]},
+    {t:'收尾',items:[
+      ['参考文献与开题报告的 15 篇近5年文献保持一致或更完整',''],
+      ['指导教师审定（导师职责包含“指导并审定学生的开题报告、文献综述及外文翻译”）',''],
+      ['确认该材料是否需要单独提交并归档','向导师确认'],
+    ]},
+  ],
+  srcs:[
+    ['学生应按专业要求，在规定时间内完成开题报告、文献综述和外文翻译的撰写等工作……文献综述工作要求查阅与毕业设计（论文）课题研究相关联的国内、外研究文献不少于10篇。',SRC.q25],
+    ['指导教师职责：根据专业人才培养目标和研究专长拟定选题，提出毕业设计（论文）题目、设计任务与要求，制定毕业设计（论文）任务书；指导并审定学生的开题报告、文献综述及外文翻译。',SRC.q25],
+    ['归档材料（含电子文档）主要包括：任务书、开题报告、文献综述、外文翻译、毕业设计（论文）、指导教师评语、评阅教师评语、答辩记录及相关的图纸、软硬件成果、成绩单等，由学院保存。',SRC.q25],
+  ],
+  metrics:[
+    ['rev_ref','纳入文献总数',10,'篇','国内外相关文献 ≥10 篇'],
+    ['rev_words','综述正文',3000,'字','建议 3000～5000 字'],
+    ['rev_groups','主题分组',3,'组','建议 3～4 组'],
+  ],
+  prompts:[
+    ['把文献笔记转成分组综述框架',
+`我读了以下文献（每条附上我自己的 1～2 句笔记）：
+{粘贴文献 + 笔记}
+请帮我：
+1. 提出 3～4 个主题分组方案，并说明每组包含哪些文献；
+2. 给出每组的写作逻辑（先总述再比较再小结）；
+3. 指出哪些文献之间存在观点冲突，可作为述评的切入点。
+要求：只用我提供的笔记内容，不要补充你没见过的结论；不要生成正文。`],
+    ['述评段落自查',
+`这是我写的文献综述“述评”段落：
+{粘贴段落}
+请判断：
+1. 是否只是罗列文献而缺少比较与评价；
+2. 是否明确指出了研究缺口；
+3. 缺口与本文研究问题是否衔接自然；
+4. 是否有“正确的废话”（如“研究具有重要意义”）可以删。
+请只给修改意见和改写方向示例，不要直接重写整段。`],
+  ]},
+
+{ id:'translate', ico:'③', name:'文献翻译', short:'翻译', tpl:'04_外文翻译模板.docx',
+  tplName:'外文翻译模板', tplDesc:'含原文出处页、原文与译文逐段对照、术语对照表、翻译小结、教师审核栏',
+  lead:'与选题具有一定关联性，需说明出处，翻译量不少于 1 万字符（或 3 千汉字）。经指导教师审核通过方可申请开题。',
+  groups:[
+    {t:'选文与出处',items:[
+      ['选择与论文选题相关的正式发表外文学术文献','不要选新闻稿、博客、产品说明'],
+      ['写明出处：作者、题名、期刊/会议、年份、卷期页码、DOI 或网址',  '规范明确要求“需说明出处”'],
+      ['说明译文与本人论文选题的关联性',''],
+      ['原文完整粘贴，不得删改',''],
+    ]},
+    {t:'翻译量达标',items:[
+      ['英文原文字符数 ≥ 10000，或中文字数 ≥ 3000',  '二者是“或”的关系，建议按字符数达标更稳妥'],
+      ['段落编号对照（P1、P2…），便于导师审阅',''],
+    ]},
+    {t:'译文质量',items:[
+      ['用学术语言，准确通顺',''],
+      ['术语与论文正文统一，关键术语括号内保留英文原文',''],
+      ['图表标题、公式符号、单位准确转换',''],
+      ['人名、机构名首次出现给出英文原名',''],
+      ['整理关键术语对照表',''],
+      ['写翻译小结（难点、处理方式、对论文的启发）',''],
+    ]},
+    {t:'收尾',items:[
+      ['指导教师审核签字',''],
+      ['确认是否需要单独提交并归档','向导师确认'],
+    ]},
+  ],
+  srcs:[
+    ['外文翻译应与毕业设计（论文）选题具有一定的关联性，需说明出处，翻译量不少于1万字符（或3千汉字）。',SRC.q25],
+    ['开题报告、文献综述和外文翻译的撰写工作完成后，经指导教师审核通过方可申请开题。',SRC.q25],
+  ],
+  metrics:[
+    ['tr_chars','英文原文字符数',10000,'字符','≥1万字符 或 ≥3千汉字'],
+    ['tr_cn','中文字数',3000,'字','≥3千汉字'],
+    ['tr_terms','术语对照条目',15,'条','建议 10～20 条'],
+  ],
+  prompts:[
+    ['术语一致性检查',
+`以下是我的外文翻译译文，以及论文正文中使用的术语：
+【译文节选】{粘贴}
+【论文正文术语】{粘贴}
+请帮我：
+1. 找出译文中与论文正文不一致的术语说法；
+2. 给出统一建议；
+3. 列出需要在括号内保留英文原文的关键术语。
+要求：只做术语层面的建议，不要重译整段。`],
+    ['翻译难点处理',
+`我在翻译这段英文时遇到困难：
+【原文】{粘贴}
+【我的初步译文】{粘贴}
+请指出：
+1. 我的译文是否有误译、漏译、欧化长句问题；
+2. 关键术语的准确译法；
+3. 建议的断句与语序调整方向。
+要求：给出修改意见与示范句，不要整段代译。`],
+  ]},
+
+{ id:'midterm', ico:'④', name:'中期检查', short:'中期', tpl:'05_中期检查报告模板.docx',
+  tplName:'中期检查报告模板', tplDesc:'含任务书进度对照表、已完成工作、存在问题、下一步计划、需支持事项、检查意见与成绩栏',
+  lead:'考核工作进度与质量，发现困难与问题并及时解决；完成任务较差者给予警示。中期成绩占比不低于 10%。',
+  groups:[
+    {t:'过程要求（平时就要做）',items:[
+      ['制定详细工作计划并严格执行',  '2025 质量标准（二）2'],
+      ['撰写工作周志',  '同上'],
+      ['定期向指导教师汇报进展',  '同上'],
+      ['与指导教师保持每周不少于两次的指导沟通',  '导师指导每人每周不得少于两次'],
+      ['独立、认真、保质保量完成任务书规定内容',''],
+    ]},
+    {t:'中期报告撰写',items:[
+      ['任务书要求与计划进度对照表（如实填写，未达标项说明原因）',''],
+      ['已完成的主要工作：资料收集与文献阅读',''],
+      ['已完成的主要工作：数据收集与处理（写明来源、样本量、清洗、授权合规）',''],
+      ['已完成的主要工作：研究设计与模型构建（是否已跑通）',''],
+      ['已完成的主要工作：论文撰写进度（已完成章节、当前字数）',''],
+      ['存在的问题与困难（写具体，不写空话）',''],
+      ['下一步工作计划表（按周次倒排至答辩）',''],
+      ['需要指导教师/学院支持的事项（写清具体诉求）',''],
+    ]},
+    {t:'评审与成绩',items:[
+      ['参加学院答辩委员会组织的中期评审',''],
+      ['中期检查成绩由检查小组给出（百分制）',''],
+      ['如被警示：立即制定补救方案并与导师确认',''],
+    ]},
+  ],
+  srcs:[
+    ['毕业设计（论文）中期，学院毕业设计（论文）答辩委员会应组织开展中期评审，考核学生毕业设计（论文）的工作进度与质量，发现工作中存在的困难和问题，及时采取措施解决。对毕业设计（论文）完成任务较差的学生要给予警示。',SRC.n27],
+    ['制定详细的工作计划并严格执行，撰写工作周志，定期向指导教师汇报毕业设计（论文）工作进展；在指导教师的指导下独立、认真且保质保量地完成毕业设计（论文）任务书中规定的内容。',SRC.q25],
+    ['指导教师对学生指导每人每周不得少于两次。',SRC.q25],
+    ['毕业设计（论文）成绩评定采用百分制。原则上中期评审成绩占比不低于10%、指导教师成绩占比不高于20%、评阅教师成绩占比不高于20%、终期答辩成绩占比不低于50%。',SRC.q25],
+  ],
+  metrics:[
+    ['mt_chapters','已完成章节',3,'章','按论文框架填写'],
+    ['mt_words','当前论文字数',6000,'字','目标约 1.2 万字'],
+    ['mt_guides','本月指导次数',8,'次','每周不少于 2 次'],
+  ],
+  prompts:[
+    ['把进度问题写具体',
+`我在写中期检查报告的“存在的问题与困难”。目前的真实情况：
+{用自己的话描述，如数据获取困难、模型拟合不佳、时间冲突等}
+请帮我：
+1. 把这些描述改写成学术报告里得体、具体、不推卸责任的表述；
+2. 为每个问题配一个可执行的解决措施；
+3. 提示哪些内容适合写进“需要指导教师/学院支持的事项”。
+要求：不要夸大也不要淡化，措施要具体到人和时间。`],
+    ['下一步计划倒排',
+`我的论文当前进度：{已完成章节/字数/剩余工作}
+目标：第四学年第二学期第16周前完成答辩与成绩汇总；结题评阅验收在答辩前1周；归档在答辩后2周内。
+请帮我按周倒排下一阶段工作表，列出：时间、工作内容、预期成果、责任人。
+要求：留出查重检测与格式检测的缓冲时间；不要安排不可能完成的周工作量。`],
+  ]},
+
+{ id:'polish', ico:'⑤', name:'润色降重', short:'降重', tpl:'06_论文润色降重自查表.docx',
+  tplName:'润色降重自查表', tplDesc:'含检测前格式自查、降重改写方法清单、语言润色清单、修改记录表、检测结果登记表',
+  lead:'全文总相似比 <30% 通过；<15% 可申报优秀；≥30% 须修改不少于 1 周并复检一次。系统含查重、AIGC 检测、格式检测。',
+  groups:[
+    {t:'检测前：先把格式做合规（避免被误判）',items:[
+      ['参考文献按 GB/T 7714—2015 顺序编码制著录',''],
+      ['正文引用标注为右上角上角标 [序号]，未置于各级标题处',''],
+      ['直接引用已加引号并标注出处；间接引用已改写为本人表述',''],
+      ['正文引用序号与参考文献表编号一一对应，无悬空引用、无列而未引',''],
+      ['图表数据来源已注明；他人图表已获授权并在文中说明',''],
+      ['问卷、访谈、爬虫数据来源合法合规，文中说明授权与使用范围',''],
+    ]},
+    {t:'降重：改写方法（不要只换同义词）',items:[
+      ['重构论证逻辑：按本文“问题—分析—结论”重排，而非逐句替换',''],
+      ['改写句式结构：主动改被动、长句拆短、调整主谓宾',''],
+      ['用自己的话转述：读懂后合上资料复述，再对照核对',''],
+      ['增加原创内容：自己的数据、案例、实证结果、对比分析、局限讨论',''],
+      ['规范标注引用：规范引用不抬高“去除引用文献后”的相似比',''],
+      ['删除冗余引用与“正确的废话”段落',''],
+    ]},
+    {t:'语言润色（对照 2022 撰写规范）',items:[
+      ['全文无错别字、无多余空格；英文与数字一律 Times New Roman',''],
+      ['“首先/其次/第一/第二”后用逗号，不用顿号',''],
+      ['英文字母后不用顿号，用逗号或圆点',''],
+      ['破折号用中文“——”，不用连续减号',''],
+      ['数字区间用波浪线“～”，不用连字符或一字线',''],
+      ['4 位以上数字每 3 位空半个数码；数码一律半角；数字不从中间转行',''],
+      ['公式居中、末尾不加标点；乘号用“×”，不用“*”或字母 x',''],
+      ['图题在图下方、表题在表上方，五号宋体居中；正文有“如图X-X所示”',''],
+      ['每章标题与第一个一级标题之间、一级标题与第一个二级标题之间均有过渡性文字',''],
+      ['注释一律脚注，按页编号，排印在同页页脚',''],
+    ]},
+    {t:'检测与记录',items:[
+      ['在维普毕业论文（设计）管理系统完成查重检测','https://vgms.fanyu.com/'],
+      ['完成 AIGC 检测（阈值以经管学院/导师通知为准）','学校公开通知未给数值上限'],
+      ['完成格式检测',''],
+      ['全文总相似比 <30%',  '≥30% 须修改不少于1周并复检一次'],
+      ['申报优秀：去除引用文献后全文总相似比 ≤15%',''],
+      ['保留修改记录表与带修订标记的版本','复检与答辩时都能用'],
+    ]},
+  ],
+  srcs:[
+    ['若文字复制比<30%，由指导教师审阅检测报告并决定是否需要修改毕业设计（论文）。文字复制比<15%者，可申报优秀毕业设计（论文）。若文字复制比≥30%，必须修改毕业设计（论文），时间不少于1周，给一次复检机会。复检合格（<30%）后可参加毕业设计（论文）答辩，复检仍不合格者不得参加答辩，必须重做毕业设计（论文）。',SRC.q25],
+    ['2026届口径：全文总相似比小于30%方可通过；超过30%须修改不少于1周并复检一次，仍不合格则重做并延期答辩。申报优秀论文：去除引用文献后，全文总相似比不得大于15%。',SRC.n26,'warn'],
+    ['毕业设计需要在维普毕业论文（设计）管理系统（https://vgms.fanyu.com/）中完成所有环节，包括论文的查重检测、AIGC检测、格式检测等。国家论文抽检平台上报毕业设计数据均从维普毕业论文（设计）管理系统中提取信息。',SRC.n27],
+    ['遵守学术道德和学术规范，不得抄袭、伪造、篡改、代写、买卖毕业设计（论文）。',SRC.q25,'bad'],
+  ],
+  metrics:[
+    ['pl_sim','全文总相似比',30,'%','<30% 通过；≥30% 须改≥1周+复检'],
+    ['pl_sim_nocite','去除引用后相似比',15,'%','申报优秀需 ≤15%'],
+    ['pl_aigc','AIGC 检测结果',0,'%','阈值以学院通知为准'],
+    ['pl_words','全文总字数',12000,'字','人文社科类约1.2万字'],
+  ],
+  prompts:[
+    ['段落降重改写（保留学术性）',
+`以下是我论文中的一段，标红部分与文献表述高度接近：
+【原段落】{粘贴}
+【标红/高相似部分】{粘贴}
+请帮我：
+1. 指出这段的问题（是照搬、是拼接、还是引用不规范）；
+2. 给出 2～3 种改写方向（重构逻辑 / 改写句式 / 补充原创分析），并各示范一句；
+3. 说明哪些内容必须保留引用标注。
+要求：不要用同义词替换式的“伪降重”；不要改变事实与数据；不要替我编造新的论据。`],
+    ['学术语言润色（不改观点）',
+`以下是我论文中的一段：
+{粘贴}
+请只做语言层面的润色建议：
+1. 找出欧化长句、语病、搭配不当、冗余表达；
+2. 指出不符合学术规范的口语化表述；
+3. 给出修改后的示范句。
+要求：不得改变我的观点、数据与结论；不得增删论据；不得替我补写新的分析。`],
+    ['AI 辅助写作的边界自查',
+`我在用 AI 工具辅助论文写作。请帮我确认以下做法的合规边界：
+1. 用 AI 润色语言 —— 是否可以？需要注意什么？
+2. 用 AI 生成整段论述或文献综述 —— 风险是什么？
+3. 用 AI 生成的数据、案例、参考文献 —— 为什么绝对不行？
+4. 学校有 AIGC 检测环节，我应该如何保留“本人真实写作”的证据？
+请给出可操作的建议，并提醒我必须向导师/学院确认 AIGC 检测的具体阈值。`],
+  ]},
+
+{ id:'final', ico:'⑥', name:'最终修订', short:'定稿', tpl:'07_论文最终修订与归档检查表.docx',
+  tplName:'最终修订与归档检查表', tplDesc:'含装订顺序核对、排版参数逐项核对表、内容与学术规范、查重与检测、答辩准备、归档清单、签字确认',
+  lead:'装订顺序 10 项、排版参数 19 项、归档材料 11 项逐项核对；答辩前 1 周结题评阅验收，答辩后 2 周内归档。',
+  groups:[
+    {t:'装订顺序（左侧竖装两钉）',items:[
+      ['1. 毕业设计报告（论文）封面',''],
+      ['2. 毕业设计（论文）原创性及知识产权声明',''],
+      ['3. 摘要与关键词（中英文）',''],
+      ['4. 目录',''],
+      ['5. 正文',''],
+      ['6. 致谢',''],
+      ['7. 参考文献',''],
+      ['8. 附录',''],
+      ['9. 查重报告（简洁版）',''],
+      ['10. 成绩单',''],
+      ['两钉之间及与页边距离匀称、美观；封面线形、位置、长度不得改变',''],
+    ]},
+    {t:'排版参数（逐项核对，见模板表1-1）',items:[
+      ['A4 纸；上2.5 下2.5 左2.5 右2.2 cm',''],
+      ['英文与阿拉伯数字 Times New Roman',''],
+      ['页码：摘要用Ⅰ、Ⅱ；正文起阿拉伯数字连续；TNR 五号，页面底部中间',''],
+      ['页眉：除封面外各页，“北华航天工业学院毕业论文”，华文行楷五号，距边界1.5cm，黑色双线0.5磅下边框',''],
+      ['摘要题头黑体小二号、中间空两字、单倍行距、段前段后各1行；正文宋体小四、首行缩进2字符、固定行距20磅',''],
+      ['关键词黑体小四，3～5个，每个之间空一个汉字符',''],
+      ['目录题头居中黑体小二号、“目”“录”间空两字；列至2～3级；自动生成；目录页不设页码',''],
+      ['章标题小二黑体居中段前段后各1行；节标题小三黑体顶格；条标题四号黑体；款项小四宋体空两格',''],
+      ['正文从第1页开始，每章另起一页',''],
+      ['图：按章编号，图题在图下方居中，五号宋体，嵌入型，正文有“如图X-X所示”',''],
+      ['表：三线表，上下1.5磅中线0.5磅，表题在上方居中，五号宋体，正文有“如表X-X所示”',''],
+      ['每章标题与第一个一级标题之间、一级标题与第一个二级标题之间均有过渡性文字',''],
+    ]},
+    {t:'内容与学术规范',items:[
+      ['题目 ≤25字、无副标题、无标点',''],
+      ['全文约 1.2 万字（附录不计入，篇幅不超过正文）',''],
+      ['中文摘要 800 字以内，无公式图表、无引用编号；英文摘要内容一致',''],
+      ['结论约 800 字，明确回答绪论提出的问题，含局限与展望',''],
+      ['参考文献 ≥13 篇（期刊≥5、外文≥2），均为本人真正阅读过',''],
+      ['引用标注为右上角上角标，未置于各级标题处',''],
+      ['注释一律脚注，按页编号，排印在同页页脚',''],
+      ['未抄袭、伪造、篡改、代写、买卖论文',''],
+      ['数据来源合法合规，授权与使用范围已在文中说明',''],
+    ]},
+    {t:'查重与系统检测',items:[
+      ['维普系统全部环节已完成（https://vgms.fanyu.com/）',''],
+      ['查重：全文总相似比 <30%（申报优秀需去除引用后 ≤15%）',''],
+      ['AIGC 检测：已按学院/导师通知的阈值完成',''],
+      ['格式检测：已通过',''],
+      ['查重报告（简洁版）已放入装订第9项',''],
+      ['如曾 ≥30%：已修改不少于1周并复检合格',''],
+    ]},
+    {t:'答辩准备',items:[
+      ['答辩讲解 PPT 已备好，讲解不少于 10 分钟',''],
+      ['已准备教师提问及答辩不少于 15 分钟的内容',''],
+      ['已梳理三类可能提问：与论文内容本身有关；基本理论基础知识；生产实践或实验操作技能',''],
+      ['已核对成绩构成：中期≥10%、指导教师≤20%、评阅教师≤20%、终期答辩≥50%',''],
+      ['申报校级优秀：成绩进入专业前10%，且课题未与往届重复（优秀人数≤20%）',''],
+    ]},
+    {t:'归档材料（11 项）',items:[
+      ['任务书',''],
+      ['开题报告',''],
+      ['文献综述',''],
+      ['外文翻译',''],
+      ['毕业设计（论文）',''],
+      ['指导教师评语',''],
+      ['评阅教师评语',''],
+      ['答辩记录',''],
+      ['相关的图纸、软硬件成果',''],
+      ['成绩单',''],
+      ['查重报告（简洁版）',''],
+    ]},
+  ],
+  srcs:[
+    ['定稿需要在左侧装订，在左边竖装两个钉……装订顺序：封面、原创性及知识产权声明、摘要与关键词（中英文）、目录、正文、致谢、参考文献、附录、查重报告（简洁版）、成绩单。',SRC.spec],
+    ['答辩流程原则上为：学生介绍毕业设计（论文）→答辩委员提出问题→学生准备→学生回答问题→答辩委员予以讲评。答辩主要是考核学生独立研究和解决问题的能力……围绕三个方面提问：与论文内容本身有关的各种问题；与论文有关的基本理论、基础知识方面的问题；与论文有关的生产实践或实验操作技能方面的问题。',SRC.q25],
+    ['获得优秀的毕业设计（论文）学生人数原则上不超过参加毕业设计（论文）人数的20％。凡有下列情况之一者，可视为毕业设计（论文）不及格：不具备答辩资格的学生；抄袭、伪造、篡改、代写、买卖毕业设计（论文）等学术不端行为的学生。',SRC.q25,'bad'],
+    ['结题评阅验收工作应于答辩前1周进行，归档工作应于答辩后2周内完成。',SRC.q25],
+  ],
+  metrics:[
+    ['fn_words','全文总字数',12000,'字','约1.2万字（附录不计）'],
+    ['fn_abstract','中文摘要字数',800,'字','800字以内'],
+    ['fn_conclusion','结论字数',800,'字','一般800字左右'],
+    ['fn_refs','参考文献总数',13,'篇','≥13篇（期刊≥5、外文≥2）'],
+  ],
+  prompts:[
+    ['答辩问题预演',
+`我的论文题目：{填写}
+研究内容概要：{填写}
+请按答辩委员的三类提问方向，各出 3～5 个可能被问到的问题：
+1. 与论文内容本身有关的各种问题；
+2. 与论文有关的基本理论、基础知识方面的问题；
+3. 与论文有关的生产实践或实验操作技能方面的问题。
+要求：问题要具体、可回答，贴合我的研究内容；不要问过于偏、过于深的问题；先只出问题，不要给答案。`],
+    ['定稿前通读自查',
+`这是我论文的正文（节选）：
+{粘贴}
+请按北华航天工业学院 2022 撰写规范做定稿前通读检查，只报告问题、不改写全文：
+1. 是否有不符合规范的标点用法（顺序词后顿号、英文字母后顿号、连字符当区间线）；
+2. 是否有明显语病、欧化长句、口语化表述；
+3. 引用标注 [序号] 位置是否规范；
+4. 图表编号与正文表述是否对应；
+5. 章节之间是否缺少过渡性文字。
+请按“位置—问题—建议”列表输出。`],
+  ]},
+];
+
+/* ============ 导航 ============ */
+const PAGES=[
+  {id:'overview',ico:'◆',name:'总览看板'},
+  {id:'timeline',ico:'◆',name:'时间轴'},
+  ...STAGES.map(s=>({id:s.id,ico:s.ico,name:s.name,stage:s.id})),
+  {id:'checker',ico:'◆',name:'文本自查工具'},
+  {id:'rules',ico:'◆',name:'规则库'},
+  {id:'files',ico:'◆',name:'模板与资料'},
+];
+let cur='overview';
+
+function stageProgress(sid){
+  const st=STAGES.find(x=>x.id===sid);
+  if(!st)return {tot:0,done:0,pct:0};
+  let tot=0,done=0;
+  st.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>{
+    tot++;if(ck(sid+'-'+gi+'-'+ii))done++;}));
+  return {tot,done,pct:tot?Math.round(done/tot*100):0};
+}
+function totalProgress(){
+  let tot=0,done=0;
+  STAGES.forEach(s=>{const p=stageProgress(s.id);tot+=p.tot;done+=p.done;});
+  return {tot,done,pct:tot?Math.round(done/tot*100):0};
+}
+function refreshProgress(){
+  const t=totalProgress();
+  document.getElementById('totPct').textContent=t.pct+'%';
+  const b=document.getElementById('totBar');
+  b.firstElementChild.style.width=t.pct+'%';
+  b.className='bar'+(t.pct===100?' ok':'');
+  document.getElementById('totHint').textContent=
+    t.done===t.tot&&t.tot?'全部完成 🎉':`已完成 ${t.done} / ${t.tot} 项`;
+  PAGES.forEach(p=>{
+    const el=document.getElementById('pct-'+p.id);
+    if(!el||!p.stage)return;
+    const pr=stageProgress(p.id);
+    el.textContent=pr.pct+'%';
+  });
+}
+function renderNav(){
+  let h='<div class="grp">流程</div>';
+  PAGES.forEach(p=>{
+    h+=`<div class="nav${p.id===cur?' on':''}" onclick="go('${p.id}')">
+      <span class="ico">${p.ico}</span><span>${p.name}</span>`+
+      (p.stage?`<span class="pct" id="pct-${p.id}">0%</span>`:'')+`</div>`;
+  });
+  document.getElementById('nav').innerHTML=h;
+  refreshProgress();
+}
+function go(id){cur=id;renderNav();render();window.scrollTo({top:0,behavior:'smooth'});}
+
+/* ============ 渲染 ============ */
+function render(){
+  const m=document.getElementById('main');
+  const f={overview:rOverview,timeline:rTimeline,checker:rChecker,rules:rRules,files:rFiles};
+  m.innerHTML=f[cur]?f[cur]():rStage(STAGES.find(s=>s.id===cur));
+  bindClicks();
+}
+function bindClicks(){
+  document.querySelectorAll('ul.ck input[type=checkbox][data-stage]:not([data-stage=""])').forEach(el=>{
+    el.onchange=()=>{
+      const id=el.dataset.id;setCk(id,el.checked);
+      el.closest('li').classList.toggle('done',el.checked);
+      const st=STAGES.find(s=>s.id===el.dataset.stage);
+      if(!st)return;
+      const p=stageProgress(st.id);
+      const lab=document.getElementById('cnt-'+st.id);
+      if(lab)lab.textContent=`${p.done} / ${p.tot}`;
+    };
+  });
+}
+
+function srcHtml(list){
+  return list.map(s=>`<div class="src${s[2]?' '+s[2]:''}">${esc(s[0])}
+    <span class="from">—— ${esc(s[1])}</span></div>`).join('');
+}
+const METRIC_MAP={};
+STAGES.forEach(s=>s.metrics.forEach(m=>{METRIC_MAP[s.id+'_'+m[0]]=m;}));
+
+function metricHtml(sid,arr){
+  return '<div class="grid g4">'+arr.map(m=>{
+    const id=sid+'_'+m[0];
+    return `<div class="metric"><div class="k">${m[1]}</div>
+      <div class="v"><input type="number" step="any" value="${M(id)}"
+        oninput="setM('${id}',this.value);metricJudge('${id}')"
+        placeholder="${m[2]}"><span class="u">${m[3]}</span></div>
+      <div class="st" id="mj-${id}">${metricText(id,m)}</div></div>`;
+  }).join('')+'</div>';
+}
+function metricText(id,m){
+  const v=M(id);
+  if(v===''||v===null||v===undefined)return `<span style="color:var(--tx3)">${esc(m[4])}</span>`;
+  const n=parseFloat(v);
+  const lowerBetter=['pl_sim','pl_sim_nocite','pl_aigc','title_len','fn_abstract'];
+  const ok=lowerBetter.includes(m[0])?n<=m[2]:n>=m[2];
+  return `<span style="color:${ok?'var(--ok)':'var(--bad)'};font-weight:600">
+    ${ok?'✓ 达标':'✗ 未达标'} · ${esc(m[4])}</span>`;
+}
+function metricJudge(id){
+  const m=METRIC_MAP[id];if(!m)return;
+  const box=document.getElementById('mj-'+id);
+  if(box)box.innerHTML=metricText(id,m);
+}
+function promptHtml(sid,arr){
+  return arr.map((p,i)=>`<div class="prompt"><div class="ph">
+    <span class="tag pri">提示词</span><b>${esc(p[0])}</b>
+    <button class="btn sm" onclick="cp('pr-${sid}-${i}')">复制</button></div>
+    <pre id="pr-${sid}-${i}">${esc(p[1])}</pre></div>`).join('');
+}
+function ckHtml(sid,groups){
+  return groups.map((g,gi)=>{
+    const done=g.items.filter((_,ii)=>ck(sid+'-'+gi+'-'+ii)).length;
+    return `<div class="ckhead"><h4>${esc(g.t)}</h4>
+      <span class="n">${done} / ${g.items.length}</span></div><ul class="ck">`+
+      g.items.map((it,ii)=>{
+        const id=sid+'-'+gi+'-'+ii;
+        return `<li class="${ck(id)?'done':''}">
+          <input type="checkbox" data-id="${id}" data-stage="${sid}" ${ck(id)?'checked':''}>
+          <span class="t">${esc(it[0])}${it[1]?`<small>${esc(it[1])}</small>`:''}</span></li>`;
+      }).join('')+'</ul>';
+  }).join('');
+}
+
+function rStage(st){
+  if(!st)return '';
+  const p=stageProgress(st.id);
+  return `
+  <div class="card">
+    <h2><span style="color:var(--pri)">${st.ico}</span> ${st.name}
+      <span class="tag ${p.pct===100?'ok':'pri'}">${p.pct===100?'已完成':'进行中'} ${p.done}/${p.tot}</span></h2>
+    <p class="sub">${esc(st.lead)}</p>
+    <div class="bar${p.pct===100?' ok':''}"><i style="width:${p.pct}%"></i></div>
+    <div style="margin-top:14px">${srcHtml(st.srcs)}</div>
+  </div>
+
+  <div class="card">
+    <h3>📥 本环节模板</h3>
+    <a class="tpl" href="模板/${encodeURIComponent(st.tpl)}" download>
+      <div class="ic">DOCX</div><div><b>${esc(st.tplName)}</b>
+      <span>${esc(st.tplDesc)}</span></div></a>
+    <div class="note"><b>用法：</b>下载后用 Word 打开，红色【】开头的段落是填写提示，
+      交付前整段删除。模板页面、字体、行距、页眉、页码已按 2022 撰写规范预设，
+      不要手动改这些参数。</div>
+  </div>
+
+  <div class="card">
+    <h3>📊 关键指标</h3>
+    ${metricHtml(st.id,st.metrics)}
+  </div>
+
+  <div class="card">
+    <h3>✅ 任务清单 <span class="tag gray" id="cnt-${st.id}">${p.done} / ${p.tot}</span></h3>
+    <p class="sub">勾选状态自动保存在本机浏览器，可随时关闭。</p>
+    ${ckHtml(st.id,st.groups)}
+  </div>
+
+  <div class="card">
+    <h3>💬 写作提示词</h3>
+    <p class="sub">把 <code>{…}</code> 换成你的内容再发给 AI。提示词刻意要求“只给思路、不代写正文、不编造文献”。</p>
+    ${promptHtml(st.id,st.prompts)}
+  </div>
+
+  <div class="card">
+    <h3>📝 本环节备忘</h3>
+    <div class="fld"><textarea placeholder="记录导师意见、待确认事项、自己的思路…"
+      oninput="setN('${st.id}',this.value)">${esc(N(st.id))}</textarea></div>
+  </div>`;
+}
+
+function rOverview(){
+  const t=totalProgress();
+  const info=S.info;
+  const cards=STAGES.map(s=>{
+    const p=stageProgress(s.id);
+    return `<div class="metric" style="cursor:pointer" onclick="go('${s.id}')">
+      <div class="k">${s.ico} ${s.name}</div>
+      <div style="font-size:20px;font-weight:700;margin:2px 0 7px;
+        font-variant-numeric:tabular-nums">${p.pct}%</div>
+      <div class="bar${p.pct===100?' ok':''}"><i style="width:${p.pct}%"></i></div>
+      <div class="st" style="color:var(--tx3)">${p.done} / ${p.tot} 项</div></div>`;
+  }).join('');
+  return `
+  <div class="card">
+    <h2>总览看板 <span class="tag pri">总进度 ${t.pct}%</span></h2>
+    <p class="sub">六个环节的规则全部来自教务处与经管学院官网公开文件，每条都标注了出处。</p>
+    <div class="note"><b>怎么用：</b>① 先在下方填好论文题目与框架 → ② 按 ①～⑥ 顺序推进，
+      每个环节先下载模板、再对照任务清单勾选 → ③ 关键指标填数字会自动判定达标与否 →
+      ④ 写完段落用「文本自查工具」查格式硬伤 → ⑤ 定稿前用「最终修订」逐项核对。
+      勾选状态存在本机浏览器，换电脑前记得右上角「导出进度」。</div>
+    <div class="grid g3">${cards}</div>
+  </div>
+
+  <div class="card">
+    <h3>📋 论文基本信息</h3>
+    <p class="sub">填一次，后续在提示词里自动引用。</p>
+    <div class="grid g2">
+      <div class="fld"><label>论文题目（≤25字，无副标题、无标点）</label>
+        <input id="i-title" value="${esc(info.title||'')}" oninput="infoSet('title',this.value)"
+          placeholder="例如：生成式AI对电商直播转化率的影响研究">
+        <div class="hint" id="titleHint"></div></div>
+      <div class="fld"><label>指导教师</label>
+        <input value="${esc(info.teacher||'')}" oninput="infoSet('teacher',this.value)"></div>
+      <div class="fld"><label>姓名 / 学号</label>
+        <input value="${esc(info.me||'')}" oninput="infoSet('me',this.value)"
+          placeholder="张南 / 学号"></div>
+      <div class="fld"><label>班级 / 专业</label>
+        <input value="${esc(info.cls||'电子商务')}" oninput="infoSet('cls',this.value)"></div>
+      <div class="fld"><label>选题类型</label>
+        <select onchange="infoSet('type',this.value)">
+          ${['','理论研究','应用研究','应用设计','调研报告'].map(o=>
+            `<option ${info.type===o?'selected':''}>${o||'请选择'}</option>`).join('')}</select></div>
+      <div class="fld"><label>选题来源</label>
+        <select onchange="infoSet('src',this.value)">
+          ${['','社会生产实际','教师或学生科研项目','学生参加的创新创业竞赛','教师自拟','学生自拟'].map(o=>
+            `<option ${info.src===o?'selected':''}>${o||'请选择'}</option>`).join('')}</select></div>
+    </div>
+    <div class="fld"><label>论文框架（章节标题，用于自查与提示词）</label>
+      <textarea oninput="infoSet('outline',this.value)"
+        placeholder="第1章 绪论&#10;第2章 相关概念与理论基础&#10;第3章 研究设计&#10;第4章 实证分析&#10;第5章 结论与建议">${esc(info.outline||'')}</textarea></div>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ 必须向导师/学院确认的 5 件事</h3>
+    <p class="sub">这几项学校公开文件没有给答案，直接影响你的工作量。</p>
+    <ul class="ck">
+      ${[
+        ['经管学院 2027 届具体工作方案、开题/任务书/周志表格和 Word 样式文件','公开页面找不到现行可编辑模板'],
+        ['AIGC 检测合格阈值、格式检测标准，以及 AI 辅助写作的允许边界','学校公开通知未给数值上限'],
+        ['2027 届是否继续要求单独提交文献综述和外文翻译','2022 管理办法与 2025 质量标准仍列有，2027 届通知正文只写开题报告'],
+        ['学院是否对“全文 1.2 万字左右”和成绩权重另有更细规定','2025 质量标准允许学院细化并报教务处备案'],
+        ['2027 届查重与外审的具体时间节点','2026 届是第 11/12/13 周，不能直接套用'],
+      ].map((x,i)=>{const id='ask-'+i;return `<li class="${ck(id)?'done':''}">
+        <input type="checkbox" data-id="${id}" data-stage="" ${ck(id)?'checked':''}
+          onchange="setCk('${id}',this.checked);this.closest('li').classList.toggle('done',this.checked)">
+        <span class="t">${esc(x[0])}<small>${esc(x[1])}</small></span></li>`;}).join('')}
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🔑 硬指标速查</h3>
+    <div class="tw"><table class="tb">
+      <tr><th>项目</th><th>要求</th><th>出处</th></tr>
+      <tr><td>题目</td><td>≤25字、无副标题、无标点符号</td><td>2022 规范（一）</td></tr>
+      <tr><td>全文篇幅</td><td>人文社科类约 1.2 万字（附录不计入）</td><td>2022 规范 一</td></tr>
+      <tr><td>中文摘要</td><td>800 字以内，无公式图表、无引用编号</td><td>2022 规范（二）</td></tr>
+      <tr><td>关键词</td><td>3～5 个，按外延从大到小</td><td>2022 规范（三）</td></tr>
+      <tr><td>结论</td><td>约 800 字</td><td>2022 规范（五）</td></tr>
+      <tr><td>开题参考文献</td><td>近 5 年、15 篇以上，外文占一定比例</td><td>2027 届通知 二.3(1)</td></tr>
+      <tr><td>文献综述</td><td>国内外相关文献不少于 10 篇</td><td>2025 质量标准（四）1</td></tr>
+      <tr><td>外文翻译</td><td>不少于 1 万字符（或 3 千汉字），需说明出处</td><td>2025 质量标准（四）1</td></tr>
+      <tr><td>正文参考文献</td><td>不少于 13 篇（期刊≥5、外文≥2）</td><td>2022 规范（七）</td></tr>
+      <tr><td>查重</td><td>&lt;30% 通过；&lt;15% 可申报优秀；≥30% 改≥1周+复检一次</td><td>2025 质量标准（六）</td></tr>
+      <tr><td>成绩权重</td><td>中期≥10%、指导教师≤20%、评阅≤20%、答辩≥50%</td><td>2025 质量标准（八）</td></tr>
+      <tr><td>答辩时长</td><td>讲解≥10 分钟；提问与答辩≥15 分钟</td><td>2022 管理办法</td></tr>
+      <tr><td>优秀比例</td><td>不超过参加人数的 20%；须专业前 10% 且课题不与往届重复</td><td>2025 质量标准（八）</td></tr>
+    </table></div>
+  </div>`;
+}
+function infoSet(k,v){S.info[k]=v;save();
+  if(k==='title')judgeTitle();}
+function judgeTitle(){
+  const el=document.getElementById('titleHint');if(!el)return;
+  const t=(S.info.title||'').trim();
+  if(!t){el.textContent='未填写';el.className='hint';return;}
+  const n=[...t].length;
+  const bad=/[，。、；：？！“”‘’（）《》—\-·,.;:?!()\[\]\/\\~～]/.test(t);
+  const sub=/——|—|--|:|：/.test(t);
+  let msg=`${n} 字`;
+  let cls='ok';
+  if(n>25){msg+=` · 超出 ${n-25} 字`;cls='bad';}
+  else if(sub||bad){msg+=' · 含副标题或标点，不合规';cls='bad';}
+  else msg+=' · 合规';
+  el.textContent=msg;el.className='hint '+cls;
+}
+
+function rTimeline(){
+  const items=[
+    ['past','2026-12-15 前','动员、课题征集、指导教师遴选、学生选题、任务书下达','学校要求各学院在此日期前完成。现在已过，请登录维普系统确认你的选题、导师与任务书状态。'],
+    ['now','现在','开题报告 + 文献综述 + 外文翻译','三件材料经指导教师审核通过方可申请开题。文献综述与外文翻译是否单独提交，须向导师确认。'],
+    ['','第四学年第二学期 第5周前','开题答辩','不能1次通过可组织第2次；第2次仍未通过，取消终期答辩资格，成绩计不合格。通过后前期材料打印装订成册交导师。'],
+    ['','开题后至中期','数据收集、研究设计、论文主体','每周向导师汇报不少于两次；写工作周志。'],
+    ['','中期','中期评审','考核进度与质量；完成任务较差者给予警示；中期成绩占比不低于10%。'],
+    ['','参考：2026届第11周周五前','定稿查重检测','2026届时间，2027届须以学院通知为准。'],
+    ['','参考：2026届第12周','随机外审','2026届抽检不合格者不能参加答辩。'],
+    ['','参考：2026届第13周周五前','最终稿检测','同上。'],
+    ['','答辩前 1 周','结题评阅验收','评阅与答辩小组应在内容、格式等方面全面审核。'],
+    ['','第四学年第二学期 第16周前','终期答辩、成绩汇总上报、校级优秀评选','讲解≥10分钟，提问与答辩≥15分钟；导师回避制。'],
+    ['','答辩后 2 周内','归档','归档材料 11 项，含电子文档，由学院保存。'],
+  ];
+  return `<div class="card">
+    <h2>时间轴 <span class="tag warn">部分节点为 2026 届参考</span></h2>
+    <p class="sub">周次以第四学年第二学期计。具体日期请以经管学院 2027 届工作方案与校历为准。</p>
+    <div class="tl">${items.map(x=>`<div class="it ${x[0]}">
+      <div class="d">${esc(x[1])}</div><b>${esc(x[2])}</b><p>${esc(x[3])}</p></div>`).join('')}</div>
+  </div>
+  <div class="card"><h3>📌 关键风险提示</h3>
+    <div class="src bad">第2次开题答辩仍未通过的，取消终期答辩资格，毕业设计（论文）成绩计不合格。
+      <span class="from">—— ${esc(SRC.n27)}</span></div>
+    <div class="src bad">文字复制比≥30%必须修改不少于1周，给一次复检机会；复检仍不合格者不得参加答辩，必须重做。
+      <span class="from">—— ${esc(SRC.q25)}</span></div>
+    <div class="src warn">选题名称拟定后一般不得变更，如确有特殊原因必须变更，应提交书面申请，由专业教研室主任、学院分管教学领导签字批准。
+      <span class="from">—— ${esc(SRC.n27)}</span></div>
+    <div class="src warn">国家论文抽检平台上报毕业设计数据均从维普毕业论文（设计）管理系统中提取信息。
+      论文各环节都在系统里留痕，不要走系统外流程。
+      <span class="from">—— ${esc(SRC.n27)}</span></div>
+  </div>`;
+}
+
+/* ============ 文本自查工具 ============ */
+const RULES=[
+  {k:'title',lv:'bad',t:'题目不合规',f:v=>{const s=v.title.trim();if(!s)return null;
+    const n=[...s].length,bad=/[，。、；：？！“”‘’（）《》—\-·,.;:?!()\[\]\/\\~～]/.test(s);
+    if(n>25)return `题目 ${n} 字，超出 ${n-25} 字（上限 25 字）`;
+    if(bad)return '题目含标点符号或副标题结构，不合规';
+    return null;},id:'title'},
+  {k:'punct',lv:'warn',t:'顺序词后误用顿号',
+    f:v=>{const m=v.text.match(/[首先其次第一第二第三最后][、]/g);
+      return m?`发现 ${m.length} 处，规范要求其后用逗号“，”不用顿号“、”：${[...new Set(m)].join('、')}`:null;}},
+  {k:'punct',lv:'warn',t:'英文字母后误用顿号',
+    f:v=>{const m=v.text.match(/[A-Za-z]、/g);
+      return m?`发现 ${m.length} 处，如“${m[0]}”，应改用逗号或圆点`:null;}},
+  {k:'punct',lv:'warn',t:'破折号误用连续减号',
+    f:v=>{const m=v.text.match(/-{3,}/g);
+      return m?`发现 ${m.length} 处，应使用中文破折号“——”（中文状态减号键上档键）`:null;}},
+  {k:'punct',lv:'warn',t:'数字区间误用连字符或一字线',
+    f:v=>{if(v.isRefs)return null;   // 参考文献页码区间按 GB/T 7714 用半字线，不判
+      const hit=[];const re=/[0-9][-—][0-9]/g;let m;
+      while((m=re.exec(v.text))!==null){
+        const pre=v.text.slice(Math.max(0,m.index-2),m.index);
+        // 排除 图3-1 / 表3-1 / 式(2-3) / 附录2-3 等按章编号
+        if(/[图表公式附章节（(]\s*$/.test(pre))continue;
+        hit.push(m[0]);}
+      return hit.length?`发现 ${hit.length} 处，如“${hit.slice(0,3).join('”“')}”，应使用波浪线“～”`:null;}},
+  {k:'punct',lv:'warn',t:'乘号误用星号或字母 x',
+    f:v=>{const m=v.text.match(/[0-9]\s*[*xX]\s*[0-9]/g);
+      return m?`发现 ${m.length} 处，如“${m[0]}”，应使用数学符号“×”`:null;}},
+  {k:'punct',lv:'warn',t:'全角数字',
+    f:v=>{const m=v.text.match(/[０-９]/g);
+      return m?`发现 ${m.length} 处，规范要求所有数码一律半角`:null;}},
+  {k:'punct',lv:'warn',t:'英文段落中出现汉语专用符号',
+    f:v=>{const m=v.text.match(/[A-Za-z]{3,}[^。\n]{0,40}[《》、。]/g);
+      return m?`发现 ${m.length} 处，英文摘要中不得使用《》、、。`:null;}},
+  {k:'cite',lv:'bad',t:'引用标注位于标题行',
+    f:v=>{const bad=[];v.lines.forEach((ln,i)=>{
+      if(/^\s*(第\s*\d+\s*章|\d+\.\d+(\.\d+)?\s)/.test(ln)&&/\[\d+\]/.test(ln))bad.push(`第${i+1}行：${ln.trim().slice(0,40)}`);});
+      return bad.length?`发现 ${bad.length} 处，规范明确“不得将引用文献标示置于各级标题处”：${bad.slice(0,3).join('；')}`:null;}},
+  {k:'cite',lv:'warn',t:'引用标注格式可疑',
+    f:v=>{const m=v.text.match(/［\s*\d+\s*］|【\s*\d+\s*】|\[\s+\d+\s+\]|\[\d+\s*，\s*\d+\]|\[\d+\s*、\s*\d+\]/g);
+      return m?`发现 ${m.length} 处：${[...new Set(m)].slice(0,4).join('、')}。规范要求半角中括号+阿拉伯数字，如“[1]”“[7,9]”“[11-13]”`:null;}},
+  {k:'cite',lv:'warn',t:'参考文献条目格式可疑',
+    f:v=>{const m=v.text.match(/^\s*\d+[.、]\s*\S/gm);
+      return m?`发现 ${m.length} 处以“1.”“1、”开头，参考文献序号应为半角中括号“[1]”`:null;}},
+  {k:'style',lv:'warn',t:'模板化/AI 腔表述偏多',
+    f:v=>{const pats=['随着.{0,12}的不断发展','综上所述','值得注意的是','具有重要意义','提供了新的思路','在.{0,8}背景下','不仅.{0,10}而且','总而言之'];
+      let c=0;const hit=[];pats.forEach(p=>{const m=v.text.match(new RegExp(p,'g'));
+      if(m){c+=m.length;hit.push(p.replace(/\.\{[^}]*\}/g,'…'));}});
+      const r=v.cjk?c/(v.cjk/1000):0;
+      return c>=4&&r>=2.2?`命中 ${c} 次（每千字 ${r.toFixed(1)} 次）：${hit.join('、')}。建议减少套话，增加具体分析`:null;}},
+  {k:'style',lv:'warn',t:'口语化表述',
+    f:v=>{const pats=['其实','说实话','众所周知','很大程度上来说','我们知道','不难发现','显而易见地'];
+      const hit=pats.filter(p=>v.text.includes(p));
+      return hit.length?`发现：${hit.join('、')}。学术论文应避免此类表述`:null;}},
+  {k:'style',lv:'warn',t:'疑似欧化长句',
+    f:v=>{const sents=v.text.split(/[。！？；]/).filter(s=>s.trim());
+      const long=sents.filter(s=>[...s].length>90);
+      return long.length?`发现 ${long.length} 句超过 90 字，建议拆分。示例：${long[0].trim().slice(0,48)}…`:null;}},
+  {k:'style',lv:'warn',t:'段落过长',
+    f:v=>{const ps=v.text.split(/\n\s*\n/).filter(p=>p.trim().length>50);
+      const long=ps.filter(p=>[...p].length>500);
+      return long.length?`发现 ${long.length} 段超过 500 字，建议分段`:null;}},
+  {k:'style',lv:'warn',t:'重复用词',
+    f:v=>{const m=v.text.match(/([一-龥]{2,4})\1{2,}/g);
+      return m?`发现疑似重复：${[...new Set(m)].slice(0,5).join('、')}`:null;}},
+  {k:'fig',lv:'warn',t:'图表引用表述缺失',
+    f:v=>{const hasFig=/图\s*\d+[-–]\d+/.test(v.text),hasRef=/如图\s*\d+[-–]\d+\s*所示/.test(v.text);
+      if(hasFig&&!hasRef)return '文中出现“图X-X”编号但没有“如图X-X所示”的对应表述';
+      const hasTab=/表\s*\d+[-–]\d+/.test(v.text),hasTabRef=/如表\s*\d+[-–]\d+\s*所示/.test(v.text);
+      if(hasTab&&!hasTabRef)return '文中出现“表X-X”编号但没有“如表X-X所示”的对应表述';
+      return null;}},
+  {k:'fig',lv:'warn',t:'图表编号未按章编号',
+    f:v=>{const m=v.text.match(/(图|表)\s*\d+\s+(?![-–])/g);
+      return m?`发现 ${m.length} 处，规范要求按章编号如“图2-3”：${[...new Set(m)].slice(0,4).join('、')}`:null;}},
+  {k:'abs',lv:'bad',t:'摘要中出现公式、图表或引用编号',
+    f:v=>{if(!v.isAbstract)return null;
+      const m=v.text.match(/\[\d+\]|图\s*\d+[-–]\d+|表\s*\d+[-–]\d+|（\d+[-–]\d+）|式\s*\(?\d+[-–]\d+/g);
+      return m?`摘要中发现：${[...new Set(m)].join('、')}。规范要求摘要中不使用公式、图表，不标注引用文献编号`:null;}},
+  {k:'abs',lv:'bad',t:'中文摘要超过 800 字',
+    f:v=>{if(!v.isAbstract)return null;
+      return v.cjk>800?`当前 ${v.cjk} 字，超出 ${v.cjk-800} 字`:null;}},
+  {k:'abs',lv:'warn',t:'关键词数量不在 3～5 个',
+    f:v=>{const m=v.text.match(/关键词[:：]\s*([^\n]+)/);
+      if(!m)return null;const ks=m[1].split(/[\s　、，,]+/).filter(x=>x.trim());
+      return (ks.length<3||ks.length>5)?`当前 ${ks.length} 个，规范要求 3～5 个`:null;}},
+  {k:'len',lv:'warn',t:'字数偏离目标',
+    f:v=>{if(v.cjk<200)return null;
+      const tgt=v.target||12000;
+      if(v.cjk<tgt*0.85)return `当前 ${v.cjk} 字，低于目标 ${tgt} 字的 85%`;
+      if(v.cjk>tgt*1.2)return `当前 ${v.cjk} 字，高于目标 ${tgt} 字的 120%`;
+      return null;}},
+];
+
+function rChecker(){
+  return `<div class="card">
+    <h2>文本自查工具 <span class="tag pri">本地运行，不上传</span></h2>
+    <p class="sub">粘贴论文段落或全文，自动检查 2022 撰写规范里的标点、引用、图表编号、摘要、字数等硬规则。
+      <b>本工具不能替代学校查重</b>——相似比只能在维普系统里测。</p>
+    <div class="chk">
+      <div class="row">
+        <span class="tag gray">检查类型</span>
+        <label><input type="radio" name="cktype" value="body" checked onchange="runCheck()"> 正文</label>
+        <label><input type="radio" name="cktype" value="abstract" onchange="runCheck()"> 摘要</label>
+        <label><input type="radio" name="cktype" value="refs" onchange="runCheck()"> 参考文献</label>
+        <span class="tag gray" style="margin-left:12px">目标字数</span>
+        <input type="number" id="ckTarget" value="12000" style="width:90px;border:1px solid var(--line);
+          border-radius:6px;padding:4px 8px" oninput="runCheck()">
+      </div>
+      <div class="fld"><label>论文题目（可选，检查是否合规）</label>
+        <input id="ckTitle" oninput="runCheck()" placeholder="≤25字，无副标题、无标点"></div>
+      <div class="fld"><label>待检查文本</label>
+        <textarea id="ckText" oninput="runCheck()"
+          placeholder="把段落或全文粘贴到这里。段落之间空一行，检查效果更好。"></textarea></div>
+      <div class="row">
+        <button class="btn pri" onclick="runCheck()">开始检查</button>
+        <button class="btn" onclick="document.getElementById('ckText').value='';runCheck()">清空</button>
+        <button class="btn" onclick="fillDemo()">填入示例</button>
+        <button class="btn" onclick="loadOutline()">载入我的论文框架</button>
+      </div>
+      <div class="res" id="ckRes"></div>
+    </div>
+  </div>
+  <div class="card"><h3>⚠️ 关于降重的三条底线</h3>
+    <div class="src bad">本工具<b>无法</b>测算文字复制比。全文总相似比只能在维普毕业论文（设计）管理系统
+      （https://vgms.fanyu.com/）检测，判定标准是 &lt;30% 通过、&lt;15% 可申报优秀。
+      <span class="from">—— ${esc(SRC.q25)}</span></div>
+    <div class="src bad">降重的正确做法是重构表达与论证逻辑、增加原创内容，
+      不是同义词替换或打乱语序。同义词替换式“伪降重”在语义层面依然会被识别。
+      <span class="from">—— 写作建议</span></div>
+    <div class="src bad">不得抄袭、伪造、篡改、代写、买卖毕业设计（论文）。
+      存在学术不端行为者，可不予授予或撤销学位。
+      <span class="from">—— ${esc(SRC.q25)} / 《学位授予实施细则》2026年修订</span></div>
+  </div>`;
+}
+function fillDemo(){
+  document.getElementById('ckTitle').value='生成式AI在电商直播中的应用研究——以某平台为例';
+  document.getElementById('ckText').value=
+`随着人工智能技术的不断发展，生成式AI在电商领域的应用具有重要意义[1]。首先、我们要认识到，AI 客服的响应速度比人工快 3-5 倍；其次、它的成本更低。众所周知，这是一个显而易见的优势。
+
+如图1所示，直播间的转化率从 12% 提升到 18%，提升了 6%。见表 1，样本量为 3 000 000 条。相关研究指出[2,3]，这一结论与文献[4]的发现一致。综上所述，生成式AI不仅改变了电商的交互方式而且重塑了供应链结构，值得注意的是，这种影响是深远的。总而言之，本文的研究具有重要意义，为后续研究提供了新的思路。在数字化转型背景下，企业应当重视这一趋势。
+
+关键词：生成式AI 电商 直播`;
+  runCheck();
+}
+function loadOutline(){
+  const o=S.info.outline||'';
+  if(!o){toast('请先在“总览看板”填写论文框架');return;}
+  document.getElementById('ckText').value=o;runCheck();
+}
+function runCheck(){
+  const res=document.getElementById('ckRes');
+  const text=document.getElementById('ckText').value;
+  const title=document.getElementById('ckTitle').value;
+  const type=(document.querySelector('input[name=cktype]:checked')||{}).value||'body';
+  const target=parseFloat(document.getElementById('ckTarget').value)||12000;
+  if(!text.trim()&&!title.trim()){res.innerHTML='';return;}
+  const cjk=(text.match(/[一-龥]/g)||[]).length;
+  const words=(text.match(/[A-Za-z]+/g)||[]).length;
+  const lines=text.split('\n');
+  const v={text,title,lines,cjk,words,target,
+    isAbstract:type==='abstract',isRefs:type==='refs'};
+  const out=[];
+  RULES.forEach(r=>{
+    if(type==='refs'&&!['cite','punct'].includes(r.k))return;
+    if(type==='abstract'&&r.k==='len')return;
+    if(type!=='abstract'&&r.k==='abs')return;
+    const msg=r.f(v);
+    if(msg)out.push({lv:r.lv,t:r.t,msg});
+  });
+  const bad=out.filter(o=>o.lv==='bad').length,
+        warn=out.filter(o=>o.lv==='warn').length;
+  let h=`<div class="stat">
+    <span>中文字符 <b>${cjk}</b></span>
+    <span>英文单词 <b>${words}</b></span>
+    <span>段落 <b>${text.split(/\n\s*\n/).filter(p=>p.trim()).length}</b></span>
+    <span>行 <b>${lines.length}</b></span>
+    <span>严重问题 <b style="color:${bad?'var(--bad)':'var(--ok)'}">${bad}</b></span>
+    <span>提示 <b style="color:${warn?'var(--warn)':'var(--ok)'}">${warn}</b></span>
+  </div>`;
+  if(!out.length){
+    h+='<div class="res"><div class="r ok"><div class="bd"><b>✓ 未发现规则问题</b>'+
+      '<div class="ex" style="font-family:inherit">本工具只覆盖格式与语言层面的可判定规则。'+
+      '学术质量、论证严密性、相似比仍需导师审阅与系统检测。</div></div></div></div>';
+  }else{
+    h+='<div class="res">'+out.map(o=>`<div class="r ${o.lv}">
+      <span class="tag ${o.lv}">${o.lv==='bad'?'严重':'提示'}</span>
+      <div class="bd"><b>${esc(o.t)}</b>
+      <div class="ex" style="font-family:inherit">${esc(o.msg)}</div></div></div>`).join('')+'</div>';
+  }
+  res.innerHTML=h;
+}
+
+/* ============ 规则库 ============ */
+function rRules(){
+  const blocks=[
+    ['一、题目与篇幅',[
+      ['题目不得超过25个字，不得设置副标题，不得使用标点符号，可以分行书写，用词必须规范。',SRC.spec],
+      ['理工类论文全文不少于1.5万字，设计说明书不少于0.8万字，人文社科类论文全文为1.2万字左右。（外语专业为8000～10000词）',SRC.spec],
+      ['附录字数不计入报告应达到的文字数量，篇幅不宜太长，一般不要超过正文。',SRC.spec],
+      ['电子商务授管理学学士，按人文社科类要求执行。','专业归属'],
+    ]],
+    ['二、摘要与关键词',[
+      ['摘要应扼要叙述论文的主要内容、特点，文字要精练，是一篇具有独立性和完整性的短文，包括基本研究内容、研究方法、创造性成果及其理论与实际意义。摘要中不应使用公式、图表，不标注引用文献编号，并应避免将摘要撰写成目录式的内容介绍。中文摘要应在800字以内，英文摘要应与中文摘要内容相同。',SRC.spec],
+      ['关键词一般列举3～5个，按照词条的外延层次（学科目录分类）从大到小排列。英文关键词应与中文关键词相同。',SRC.spec],
+      ['“摘要”二字采用黑体小二号，之间空两个汉字符，单倍行距，段前段后各1行；摘要正文用宋体小四号，首行缩进2字符，行距固定值20磅。',SRC.spec],
+      ['关键词位于摘要之后，空一行，并以“关键词：”开头（黑体小四号字），后跟3～5个关键词（宋体），每个关键词之间空一个汉字符。英文版 Key Words 后空一字符再写关键词，字体 Times New Roman。',SRC.spec],
+    ]],
+    ['三、正文结构与标题',[
+      ['正文包括绪论（引言）、论文主体和结论等部分。正文必须从页首开始。',SRC.spec],
+      ['人文社科类论文的绪论一般作为论文的前言，内容包括对写作目的、意义的说明，对所研究问题的认识并提出问题。要写得简明扼要，篇幅不应太长。',SRC.spec],
+      ['结论是对主要成果的归纳，以简练的文字对所做的主要工作进行评价。结论一般为800字左右。',SRC.spec],
+      ['人文社科类论文在每章标题和第一个一级标题之间必须有一段过渡性的文字；所有的一级标题和第一个二级标题之间也必须有一段过渡性的文字。',SRC.spec,'warn'],
+      ['章：第1章 □□（小二号黑体），章序及章名居中，段前段后各1行。节：1.1 □□（小三号黑体），题序顶格，与标题间空一格，段前0.5行段后0行。条：1.1.1 □□（四号黑体）。款：1.（小四号宋体，题序空二格）。项：（1）（小四号宋体，题序空二格）。',SRC.spec],
+      ['正文使用标准小四号宋体字，段落开头空两个字，行间距为固定值20磅，段前段后0行。英文字符和数字均采用Times New Roman。每一章开始另起一页。',SRC.spec],
+    ]],
+    ['四、图表与公式',[
+      ['插图序号和图题之间应空一个汉字符，并置于插图的正下方居中。插图序号按章编号，如“图2-3”。使用五号宋体字，行距固定值20磅。插图采用“嵌入型”插入，单倍行距。在文中使用时要有“如图2-3所示”的字样。',SRC.spec],
+      ['插表不加左右边线，建议采用三线表，上下边框1.5磅、中间0.5磅，表头加粗，表中文字宋体、Times New Roman，尽量五号字（字数多可用小五，表内统一）。序号和表名置于插表的正上方居中，按章编号如“表2-3”，五号宋体。',SRC.spec],
+      ['公式原则上居中，末尾不加标点。乘号必须使用数学符号“×”，不得用星号“*”或字母“x”代替。公式序号按章编序，如第2章第3个公式为“（2-3）”。',SRC.spec],
+    ]],
+    ['五、参考文献',[
+      ['人文社科类一般不少于13篇，其中学术期刊类文献不少于5篇，外文文献不少于2篇。必须是学生本人真正阅读过的。网上参考文献须注明准确网页地址，且不包含在上述规定的文献数量之内。产品说明、未公开出版或发表的研究报告等不列为参考文献。',SRC.spec],
+      ['引文标注遵照 GB/T 7714-2015，采用顺序编码制。正文中引用文献的标示应置于所引内容最后一个字的右上角，用阿拉伯数字置于方括号中，用小4号字体的上角标。不得将引用文献标示置于各级标题处。',SRC.spec],
+      ['作者不超过三位时全部列出；超过三位时只列前三位，后面加“等”字或etal；中外人名一律采用姓在前、名在后的著录法。',SRC.spec],
+      ['文献类型标志：M普通图书；C会议录；G汇编；N报纸；J期刊；D学位论文；R报告；S标准；P专利；DB数据库；CP计算机程序；EB电子公告；MT磁带；DK磁盘；CD光盘；OL联机网络。',SRC.spec],
+    ]],
+    ['六、注释与页眉页码',[
+      ['注释一律采用脚注形式，用数字加圆圈标注（如①②…），排印在该页页脚，序号按页分别编号。文字用五号、宋体字。',SRC.spec],
+      ['论文除封面外，各页均应加页眉，页眉文字居中，为“北华航天工业学院毕业论文”。页眉用华文行楷、五号字，距边界1.5厘米，设置黑色双线0.5磅下边框。',SRC.spec],
+      ['中英文摘要采用Ⅰ、Ⅱ、Ⅲ…编排页码；正文开始至最后一页采用阿拉伯数字连续编排。页码一律Times New Roman五号，置于页面底部中间。目录页不设置页码。',SRC.spec],
+    ]],
+    ['七、数字与标点',[
+      ['“首先”“其次”或“第一”“第二”等顺序词后不能使用顿号“、”，必须使用逗号“，”。',SRC.spec],
+      ['英文字母后不得使用顿号，可根据具体情况分别使用逗号或圆点。',SRC.spec],
+      ['破折号（即两字线）为中文状态下“减号键”的上档键“——”，不得连续使用几个减号。',SRC.spec],
+      ['数码和时间区间不得使用连字符“-”或一字线“—”，而应使用波浪线“～”，如“x的取值范围为0～30”。',SRC.spec],
+      ['所有数码一律采用半角字表示。4位以上的数从个位起每3位数空半个数码；用阿拉伯数字书写的多位数不能从数字中间转行。',SRC.spec],
+      ['英文摘要标点符号后要加一个空格，不得使用汉语中的专用符号，如书名号、顿号、圆句号等。',SRC.spec],
+    ]],
+    ['八、选题与任务书',[
+      ['选题来源可分为社会生产实际、教师或学生科研项目、学生参加的创新创业竞赛、教师自拟或学生自拟等。文科及经管类等专业的选题应注重分析解决当前经济改革和社会现实生活中的热点、难点、焦点问题。',SRC.n27],
+      ['选题类型分为理论研究、应用研究、应用设计、调研报告等。',SRC.n27],
+      ['选题名称应准确反映毕业设计（论文）工作的内容，不可过大、过泛、过空。不能有雷同的选题名称。拟定后一般不得变更，如确有特殊原因必须变更，应提交书面申请，由专业教研室主任、学院分管教学领导签字批准。',SRC.n27,'warn'],
+      ['选题数量应保证一生一题，备选题目一般应多于学生人数的10%，且与往届学生题目的重复率不能超过30%。',SRC.n27],
+      ['毕业设计（论文）任务书由指导教师填写，经专业教研室主任审查、批准后生效。任务书中应提出明确的技术要求、量化要求和时间进度要求。任务书一经审定，一般不得更改。',SRC.q25],
+      ['指导教师一般由具有讲师及以上专业技术职务或具有博士学位的教师担任。指导学生数量原则上教授不超过8人、副教授不超过6人、讲师不超过4人。指导教师对学生指导每人每周不得少于两次。',SRC.q25],
+    ]],
+    ['九、开题与中期',[
+      ['开题报告内容包括要研究或解决的问题及拟采用的研究手段与途径；参考文献要求以论文为主，时间为近5年，15篇以上，其中外文文献占一定比例。',SRC.n27],
+      ['文献综述工作要求查阅与毕业设计（论文）课题研究相关联的国内、外研究文献不少于10篇；外文翻译应与毕业设计（论文）选题具有一定的关联性，需说明出处，翻译量不少于1万字符（或3千汉字）。',SRC.q25],
+      ['开题报告、文献综述和外文翻译的撰写工作完成后，经指导教师审核通过方可申请开题。',SRC.q25],
+      ['对于第2次开题答辩仍未通过的学生，取消其毕业设计（论文）终期答辩资格，毕业设计（论文）成绩计不合格。',SRC.n27,'bad'],
+      ['开题答辩通过后，学生按要求将前期工作材料打印装订成册，上交指导教师保存；选题原则上不得再更换。',SRC.n27],
+      ['中期由学院答辩委员会组织开展中期评审，考核工作进度与质量，发现困难和问题并及时采取措施解决；对完成任务较差的学生要给予警示。',SRC.n27],
+    ]],
+    ['十、查重与检测',[
+      ['若文字复制比<30%，由指导教师审阅检测报告并决定是否需要修改。文字复制比<15%者，可申报优秀毕业设计（论文）。',SRC.q25],
+      ['若文字复制比≥30%，必须修改，时间不少于1周，给一次复检机会。复检合格（<30%）后可参加答辩，复检仍不合格者不得参加答辩，必须重做。',SRC.q25,'bad'],
+      ['毕业设计需要在维普毕业论文（设计）管理系统（https://vgms.fanyu.com/）中完成所有环节，包括论文的查重检测、AIGC检测、格式检测等。国家论文抽检平台上报毕业设计数据均从该系统提取信息。',SRC.n27],
+      ['学校公开通知未给出 AIGC 率的数值上限，不得套用其他学校的 20% 或 40%，须以经管学院/导师通知为准。','重要提醒','warn'],
+    ]],
+    ['十一、答辩与成绩',[
+      ['答辩流程原则上为：学生介绍毕业设计（论文）→答辩委员提出问题→学生准备→学生回答问题→答辩委员予以讲评。',SRC.q25],
+      ['答辩主要考核学生独立研究和解决问题的能力……围绕三个方面提问：与论文内容本身有关的各种问题；与论文有关的基本理论、基础知识方面的问题；与论文有关的生产实践或实验操作技能方面的问题。提问时应避免所提问题过于集中，或过偏、过深。',SRC.q25],
+      ['答辩小组成员构成采用导师回避制，答辩组成员所指导学生不能在本答辩组答辩。',SRC.q25],
+      ['对答辩小组提出的不及格的毕业设计（论文），必须进行第二次答辩。',SRC.q25],
+      ['成绩评定采用百分制。原则上中期评审成绩占比不低于10%、指导教师成绩占比不高于20%、评阅教师成绩占比不高于20%、终期答辩成绩占比不低于50%。',SRC.q25],
+      ['获得优秀的毕业设计（论文）学生人数原则上不超过参加人数的20％。',SRC.q25],
+      ['凡有下列情况之一者，可视为不及格：不具备答辩资格的学生；抄袭、伪造、篡改、代写、买卖毕业设计（论文）等学术不端行为的学生。',SRC.q25,'bad'],
+    ]],
+    ['十二、归档',[
+      ['归档材料（含电子文档）主要包括：任务书、开题报告、文献综述、外文翻译、毕业设计（论文）、指导教师评语、评阅教师评语、答辩记录及相关的图纸、软硬件成果、成绩单等，由学院保存。',SRC.q25],
+      ['校级优秀毕业设计（论文）归档资料，应于评选工作结束后1周内，由学院报送教务处，集中报学校档案部门归档保存。',SRC.q25],
+      ['结题评阅验收工作应于答辩前1周进行，归档工作应于答辩后2周内完成。',SRC.q25],
+    ]],
+    ['十三、学士学位',[
+      ['普通全日制本科生申请学士学位，须：修完培养方案课程、修满学分；学位课程平均学分绩点达到2.0以上；通过毕业设计（论文）等毕业环节审查；具备本专业基础理论、专门知识和初步研究或专业实践能力。','《学位授予实施细则》2026年修订 · 华航校发〔2026〕26号'],
+      ['代写、剽窃、伪造等学术不端行为，可不予授予或撤销学位。','同上','bad'],
+      ['网上流传的“文管类不少于15000字、重合率35%”等要求属于继续教育学院成人学历本科论文制度，不适用于普通全日制本科生。','重要提醒','warn'],
+    ]],
+  ];
+  return `<div class="card">
+    <h2>规则库 <span class="tag pri">${blocks.length} 组 · 均标注出处</span></h2>
+    <p class="sub">下列条款全部摘自教务处与经管学院官网公开文件。遇到与学院口头要求冲突时，以学院最新通知为准。</p>
+    <div class="fld"><input placeholder="搜索规则关键词，如：摘要、查重、页眉、参考文献…"
+      oninput="filterRules(this.value)"></div>
+    <div id="ruleBox">${blocks.map(b=>`<div class="rk" data-k="${esc((b[0]+b[1].map(x=>x[0]).join('')).toLowerCase())}">
+      <div class="ckhead"><h4>${esc(b[0])}</h4></div>
+      ${b[1].map(x=>`<div class="src${x[2]?' '+x[2]:''}">${esc(x[0])}
+        <span class="from">—— ${esc(x[1])}</span></div>`).join('')}</div>`).join('')}</div>
+  </div>`;
+}
+function filterRules(q){
+  q=q.trim().toLowerCase();
+  document.querySelectorAll('#ruleBox .rk').forEach(el=>{
+    const t=el.innerText.toLowerCase();
+    el.style.display=(!q||t.includes(q))?'':'none';
+  });
+}
+
+/* ============ 模板与资料 ============ */
+function rFiles(){
+  const tpls=[
+    ['01_论文正文骨架（封面至成绩单·按2022规范排版）.docx','论文正文骨架',
+     '封面、原创性声明、中英文摘要、目录域、5 章正文骨架、致谢、参考文献、附录、成绩单；4 个分节，页码罗马/阿拉伯分区'],
+    ['02_开题报告模板.docx','开题报告模板',
+     '题目合规自查、研究问题与研究手段、文献 15 篇、教师审核与开题答辩意见栏'],
+    ['03_文献综述模板.docx','文献综述模板',
+     '检索策略记录表、国内外研究现状分组、文献述评与研究缺口、参考文献'],
+    ['04_外文翻译模板.docx','外文翻译模板',
+     '原文出处页、原文译文逐段对照、术语对照表、翻译小结、教师审核栏'],
+    ['05_中期检查报告模板.docx','中期检查报告模板',
+     '任务书进度对照、已完成工作、存在问题、下一步计划、需支持事项、检查意见与成绩'],
+    ['06_论文润色降重自查表.docx','润色降重自查表',
+     '格式自查、降重改写方法、语言润色清单、修改记录表、检测结果登记'],
+    ['07_论文最终修订与归档检查表.docx','最终修订与归档检查表',
+     '装订顺序 10 项、排版参数 19 项核对表、内容规范、检测、答辩准备、归档 11 项、签字确认'],
+  ];
+  const docs=[
+    ['01_关于做好2027届本科毕业设计（论文）工作的通知.pdf','2027 届通知','华航教字〔2026〕62 号 · 2026-11-16 · 选题、开题、中期、系统要求'],
+    ['02_本科生毕业设计报告（论文）撰写规范_2022修订.pdf','撰写规范','华航教字〔2022〕27 号 · 2022-05-15 修订 · 结构、篇幅、排版、参考文献、装订顺序、模板样例'],
+    ['03_本科毕业设计（论文）工作管理办法_华航校发2022_54号.pdf','工作管理办法','华航校发〔2022〕54 号 · 全流程管理、答辩资格、成绩'],
+    ['04_本科专业主要教学环节质量标准（修订）_2025.pdf','质量标准（2025）','第七部分为毕业设计（论文）质量标准 · 开题、综述、翻译、查重、答辩、成绩、归档'],
+    ['05_学位授予实施细则_2026.pdf','学位授予实施细则','华航校发〔2026〕26 号 · 学位课程绩点 2.0 以上'],
+    ['08_电子商务专业教学与学习指导书.pdf','电子商务专业教学与学习指导书','经管学院 · 专业培养与毕业要求'],
+    ['09_电子商务专业人才培养方案（2025版）_附件1.pdf','电商培养方案（2025版）','经管学院 · 毕业设计学分与周次'],
+    ['09_电子商务专业人才培养方案（2021版）_附件1.pdf','电商培养方案（2021版）','经管学院 · 2023 级可能适用此版，须核对'],
+  ];
+  return `<div class="card">
+    <h2>模板与资料</h2>
+    <p class="sub">模板由本工作台按规范生成；资料为教务处与经管学院官网下载的官方原件。</p>
+    <h3 style="margin-top:6px">Word 模板（7 套）</h3>
+    <div class="grid g2">${tpls.map(t=>`<a class="tpl" href="模板/${encodeURIComponent(t[0])}" download>
+      <div class="ic">DOCX</div><div><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div></a>`).join('')}</div>
+    <h3 style="margin-top:20px">官方资料原件</h3>
+    <div class="grid g2">${docs.map(t=>`<a class="tpl" href="../华航毕业论文资料/${encodeURIComponent(t[0])}" target="_blank">
+      <div class="ic" style="background:#c0392b">PDF</div>
+      <div><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div></a>`).join('')}</div>
+    <div class="note" style="margin-top:16px"><b>官方来源：</b>
+      教务处 <a href="https://jwc.nciae.edu.cn/" target="_blank">jwc.nciae.edu.cn</a> ·
+      经管学院 <a href="https://jgxy.nciae.edu.cn/" target="_blank">jgxy.nciae.edu.cn</a> ·
+      维普系统 <a href="https://vgms.fanyu.com/" target="_blank">vgms.fanyu.com</a></div>
+  </div>
+  <div class="card"><h3>🔧 数据管理</h3>
+    <p class="sub">勾选状态、指标、备忘都存在本机浏览器 localStorage。换电脑或清缓存前先导出。</p>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn pri" onclick="exportData()">导出进度 JSON</button>
+      <button class="btn" onclick="document.getElementById('imp2').click()">导入进度 JSON</button>
+      <input type="file" id="imp2" accept=".json" class="hide" onchange="importData(this)">
+      <button class="btn" onclick="resetAll()">清空全部数据</button>
+    </div>
+  </div>`;
+}
+
+/* ============ 导入导出 ============ */
+function exportData(){
+  const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);
+  a.download='毕业论文工作台进度_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();URL.revokeObjectURL(a.href);toast('已导出');
+}
+function importData(el){
+  const f=el.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);
+    S=Object.assign({info:{},ck:{},metrics:{},notes:{}},d);save();
+    renderNav();render();toast('导入成功');}catch(e){toast('文件格式错误');}};
+  r.readAsText(f);el.value='';
+}
+function resetAll(){
+  if(!confirm('确定清空全部勾选、指标和备忘？此操作不可撤销。'))return;
+  S={info:{},ck:{},metrics:{},notes:{}};save();renderNav();render();toast('已清空');
+}
+
+/* ============ 启动 ============ */
+(function(){
+  const d=new Date();
+  const wd=['日','一','二','三','四','五','六'][d.getDay()];
+  document.getElementById('todayPill').textContent=
+    `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} 周${wd}`;
+  renderNav();render();judgeTitle();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# 构建产物（由 npm run build 生成，可随时重建）
+dist/
+
+# 依赖（本项目零依赖，保留以防将来引入）
+node_modules/
+package-lock.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.log
+*.tmp
+_*.png
+_*.js
+!tests/**/*.js
+
+# AI 写作服务（本地运行产物与密钥）
+server/.env
+server/projects/
+server/exports/
+server/versions/
+server/user_templates/
+server/rule_sources/
+server/model-config.json
+server/access-token.txt
+server/*.log
+test_refs.txt

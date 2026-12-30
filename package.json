@@ -1,0 +1,28 @@
+{
+  "name": "nciae-thesis-workbench",
+  "version": "2.2.1",
+  "private": true,
+  "description": "北华航天工业学院 电子商务 2027届 本科毕业论文全流程工作台（含 AI 写作）",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check:dist": "node tools/build.mjs --check",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:watch": "node --test --watch \"tests/**/*.test.js\"",
+    "test:e2e": "python tests/e2e/smoke.py --src --compare",
+    "templates": "python tools/build_templates.py",
+    "verify": "npm run build && npm test && npm run check:dist && npm run test:server",
+    "server": "python server/run.py",
+    "test:server": "python -m pytest server/tests -q"
+  },
+  "keywords": [
+    "毕业论文",
+    "北华航天工业学院",
+    "电子商务",
+    "workbench"
+  ],
+  "license": "UNLICENSED"
+}

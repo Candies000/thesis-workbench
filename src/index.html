@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毕业论文全流程工作台 · 北华航天工业学院 · 电子商务</title>
+
+<!--
+  样式与脚本的加载顺序即依赖顺序，是本项目唯一的「清单」。
+  tools/build.mjs 从这里读取顺序并内联成 dist/index.html；
+  tests/harness.js 也从这里读取顺序在 Node 中加载。
+  新增源文件时，必须同时在这里加一行，否则构建与测试都会漏掉它。
+
+  为什么不用 ES Modules：本页需要能被双击以 file:// 打开，
+  浏览器对 file:// 下的模块脚本有 CORS 限制。
+-->
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo">论</div>
+      <div>
+        <h1>毕业论文全流程工作台</h1>
+        <p>北华航天工业学院 · 经济管理学院 · 电子商务 · 2027届</p>
+      </div>
+    </div>
+    <div class="sp"></div>
+    <span class="pill" id="todayPill">—</span>
+    <button class="btn sm" onclick="TW.app.go('timeline')">时间轴</button>
+    <button class="btn sm" onclick="TW.io.exportData()">导出进度</button>
+    <button class="btn sm" onclick="TW.dom.byId('imp').click()">导入</button>
+    <input type="file" id="imp" accept=".json" class="hide" onchange="TW.io.importData(this)">
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="navlist" id="nav"></div>
+    <div class="mini">
+      <div class="lab">总进度 <b id="totPct">0%</b></div>
+      <div class="bar" id="totBar"><i style="width:0"></i></div>
+      <div class="hint" id="totHint" style="margin-top:7px">共 0 项待办</div>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 1. 内核：命名空间 → 配置 → DOM 工具 → 状态 → 进度 -->
+<script src="scripts/core/namespace.js"></script>
+<script src="scripts/core/config.js"></script>
+<script src="scripts/core/dom.js"></script>
+<script src="scripts/core/store.js"></script>
+<script src="scripts/core/progress.js"></script>
+<script src="scripts/core/api.js"></script>
+
+<!-- 2. 数据：出处 → 六个环节（顺序即流程顺序）→ 环节自检 → 其余静态数据 -->
+<script src="scripts/data/sources.js"></script>
+<script src="scripts/data/stages/01-proposal.js"></script>
+<script src="scripts/data/stages/02-review.js"></script>
+<script src="scripts/data/stages/03-translate.js"></script>
+<script src="scripts/data/stages/04-midterm.js"></script>
+<script src="scripts/data/stages/05-polish.js"></script>
+<script src="scripts/data/stages/06-final.js"></script>
+<script src="scripts/data/stages/index.js"></script>
+<script src="scripts/data/timeline.js"></script>
+<script src="scripts/data/rules-content.js"></script>
+<script src="scripts/data/overview.js"></script>
+<script src="scripts/data/files.js"></script>
+<script src="scripts/data/promptlib.js"></script>
+
+<!-- 3. 自查：规则 → 引擎 -->
+<script src="scripts/checker/rules.js"></script>
+<script src="scripts/checker/engine.js"></script>
+
+<!-- 4. 页面：可复用片段 → 各页面 -->
+<script src="scripts/pages/components.js"></script>
+<script src="scripts/pages/stage.js"></script>
+<script src="scripts/pages/overview.js"></script>
+<script src="scripts/pages/timeline.js"></script>
+<script src="scripts/pages/checker.js"></script>
+<script src="scripts/pages/compliance.js"></script>
+<script src="scripts/pages/rules.js"></script>
+<script src="scripts/pages/files.js"></script>
+<script src="scripts/pages/research.js"></script>
+<script src="scripts/pages/review.js"></script>
+<script src="scripts/pages/aiwrite.js"></script>
+<script src="scripts/pages/references.js"></script>
+<script src="scripts/pages/promptlib.js"></script>
+
+<!-- 5. 应用：导航 → 路由 → 导入导出 → 启动 -->
+<script src="scripts/app/nav.js"></script>
+<script src="scripts/app/router.js"></script>
+<script src="scripts/core/io.js"></script>
+<script src="scripts/app/boot.js"></script>
+</body>
+</html>
