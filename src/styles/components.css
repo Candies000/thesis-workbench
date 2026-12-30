@@ -33,6 +33,36 @@
 
 .sub { color: var(--tx3); font-size: 12.5px; margin: 0 0 14px; }
 
+/* ---------- 论文状态中心 ---------- */
+.next-action-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--pri-line);
+  border-radius: 8px;
+  background: var(--pri-bg);
+  color: var(--tx);
+  font-weight: 600;
+}
+.health-list { display: grid; gap: 7px; }
+.health-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #fafbfc;
+  border: 1px solid var(--line);
+  color: var(--tx2);
+}
+.health-item > span:first-child { width: 18px; text-align: center; font-weight: 700; }
+.health-item.ok > span:first-child { color: var(--ok); }
+.health-item.warn > span:first-child { color: var(--warn); }
+.health-item .btn { margin-left: auto; }
+
 /* ---------- 批量导入文献 ---------- */
 .ref-import-layout {
   display: grid;
